@@ -791,6 +791,27 @@ h1{color:#fff;font-size:clamp(28px,7vw,56px);text-align:center;margin:0;text-sha
 .moral p{margin:6px 0 0;font-size:clamp(16px,4.6vw,21px);line-height:1.5}
 .me-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .me-b .pick{font-size:18px}
+.sb-game{position:absolute;inset:0;z-index:9;background:rgba(255,255,255,.08)}
+.sb-game.done{pointer-events:none}
+.sg-chip{position:absolute;top:3%;left:50%;transform:translateX(-50%);background:#ff5fa8;color:#fff;border-radius:16px;padding:4px 12px;font-size:3.6cqw;white-space:nowrap;box-shadow:0 3px 0 #c4467e;animation:sbPop .4s}
+.sg-t{position:absolute;width:15cqw;height:15cqw;background:none;border:none;padding:0;font-size:12cqw;line-height:1;cursor:pointer;animation:sbPop .5s backwards,sbWig .5s ease-in-out infinite alternate}
+.sg-t.gone{animation:none;transform:scale(1.8);opacity:0;transition:all .3s}
+.sg-poof{position:absolute;font-size:10cqw;pointer-events:none;animation:sbEmo .7s ease-out forwards}
+.sg-hold{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38cqw;height:38cqw;border-radius:50%;border:none;background:radial-gradient(#fff,#ffe3f0);box-shadow:0 6px 0 #c98be0;cursor:pointer;touch-action:none;animation:hint 1s ease-in-out infinite}
+.sg-hold svg{position:absolute;inset:0;width:100%;height:100%}
+.sg-he{font-size:16cqw;line-height:1;display:block}
+.sg-hold b{position:absolute;left:0;right:0;bottom:-24%;font-size:4.4cqw;color:#fff;-webkit-text-stroke:1.5px #7a3fa0;paint-order:stroke fill}
+.sg-hold.on{animation:none;transform:translate(-50%,-50%) scale(.94)}
+.sg-hold.on .sg-he{animation:sbTalk .2s infinite}
+.sg-hold.gone{transform:translate(-50%,-50%) scale(0);transition:transform .3s}
+.sg-tgt{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:22cqw;line-height:1;filter:drop-shadow(0 0 12px #fff59a)}
+.sg-tgt.gulp{animation:chomp .35s}
+.sg-it{position:absolute;font-size:12cqw;line-height:1;cursor:grab;touch-action:none;animation:sbPop .5s backwards;user-select:none}
+.sg-it.drag{transform:scale(1.3);filter:drop-shadow(0 6px 6px rgba(0,0,0,.3));z-index:3}
+.sg-it.in{transform:scale(0);transition:transform .3s;pointer-events:none}
+.sg-after{position:absolute;left:50%;top:40%;transform:translateX(-50%);font-size:24cqw;animation:sbPop .6s}
+.gq-say{background:#fff;border:2px solid #e0a100;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;vertical-align:middle}
+.gq-b.reading{border-color:#ffd34d;transform:scale(1.08);box-shadow:0 0 0 4px #fff59a,0 5px 0 #d8c4e6}
 /* short screens (phone landscape) */
 @media (max-height:520px){
  .screen{gap:8px;padding:8px;justify-content:flex-start}
@@ -4007,10 +4028,17 @@ function loadVoices(){try{const all=speechSynthesis.getVoices().filter(v=>/^ko/i
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}
 const ROLE={narr:{p:1.02,r:.94},grandpa:{p:.62,r:.82,m:1},bunny:{p:1.75,r:1.08},soi:{p:1.5,r:1.02},jun:{p:1.35,r:1.04},mom:{p:1.12,r:.94},dad:{p:.78,r:.92,m:1},rion:{p:1.6,r:1.12},
   elsa:{p:1.2,r:.93},cind:{p:1.28,r:.95},santa:{p:.55,r:.8,m:1},snow:{p:1.4,r:1.05},duck:{p:1.7,r:1.12},doctor:{p:.98,r:.93},police:{p:.82,r:.95,m:1},hachu:{p:1.8,r:1.1},rainbow:{p:.7,r:.95,m:1},mamaduck:{p:1.25,r:.92},owl:{p:.75,r:.85,m:1}};
-function speakAs(role,text){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res();}};
+const SFX_WORDS=[[/꽈당|쿵/,()=>tone(120,.35,"sine",.28,0,45)],[/삐뽀삐뽀/,()=>{for(let i=0;i<2;i++){tone(960,.2,"square",.05,i*.4);tone(770,.2,"square",.05,i*.4+.2);}}],[/멍멍|멍!/,()=>sfx.bark()],
+ [/쨍그랑/,()=>{for(let i=0;i<6;i++)tone(2000+Math.random()*2500,.08,"triangle",.08,i*.05);}],[/치카치카/,()=>{for(let i=0;i<6;i++)tone(4000+Math.random()*1500,.04,"square",.025,i*.09);}],
+ [/깡총/,()=>{tone(500,.1,"sine",.1,0,900);tone(500,.1,"sine",.1,.2,900);}],[/뿡|방구/,()=>fart()],[/서프라이즈|생일 축하/,()=>sfx.yay()],[/꽥/,()=>tone(700,.14,"sawtooth",.08,0,480)],
+ [/딸깍/,()=>tone(1800,.04,"square",.1)],[/아삭/,()=>{tone(3000,.05,"square",.05);tone(2600,.05,"square",.05,.1);}],[/쌩쌩|슈웅/,()=>tone(300,.5,"sawtooth",.05,0,1200)],[/쿨쿨|꼬르륵/,()=>tone(140,.6,"sine",.12,0,90)],
+ [/호호호/,()=>{[392,392,392].forEach((f,i)=>tone(f,.15,"triangle",.08,i*.18));}],[/딩동댕/,()=>{[523,659,784].forEach((f,i)=>tone(f,.25,"triangle",.1,i*.15));}],[/야호|우와|와!/,()=>tone(880,.2,"triangle",.08,0,1320)]];
+const EMO_MOD=e=>/😭|😢|😣|😰|💦|🥺|😫|💫/.test(e||"")?[.92,.86]:/😆|🤩|🎉|😄|😁|💖|🥰|👏|😋|💪|😲|😮|❗|🤗/.test(e||"")?[1.08,1.07]:[1,1];
+function speakAs(role,text,emo){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res();}};
   try{speechSynthesis.cancel();const R=ROLE[role]||ROLE.narr;const u=new SpeechSynthesisUtterance(text.replace(/['’"“”]/g,""));u.lang="ko-KR";
-    const v=R.m&&VOX.male?VOX.male:VOX.best;if(v)u.voice=v;u.pitch=R.p;u.rate=R.r;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);}catch(e){}
-  setTimeout(fin,Math.max(1800,text.length*165));});}
+    const sw=SFX_WORDS.find(([re])=>re.test(text));if(sw)setTimeout(sw[1],150);const [pm,rm]=EMO_MOD(emo);
+    const v=R.m&&VOX.male?VOX.male:VOX.best;if(v)u.voice=v;u.pitch=Math.min(2,R.p*pm);u.rate=R.r*rm;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);}catch(e){}
+  setTimeout(fin,window.__fast?60:Math.max(1800,text.length*165));});}
 // ---------- characters ----------
 const _cache={};const cache=(k,f)=>_cache[k]||(_cache[k]=f());
 const DAD_SVG=(o={})=>`<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
@@ -4206,6 +4234,18 @@ const STORIES=[
    lines:[["narr","그날 밤, 산타 할아버지가 몰래 선물과 함께 답장을 놓고 갔어요."],["santa","소이야, 준아, 고마운 마음을 가진 너희가 진짜 선물이란다.","💖"]],
    quiz:{q:"산타 할아버지는 무엇을 타고 다닐까요?",opts:[["썰매","🛷",1],["자전거","🚲",0]],ok:"딩동댕! 루돌프가 끄는 썰매를 타요!",no:"하늘을 나는 산타 할아버지는 무엇을 탈까요?"}}]}
 ];
+const GAMES={grandpa:{1:{type:"hold",e:"📞",label:"119 꾹!",say:"전화기를 꾹 누르고 있으면 119에 전화가 걸려요!",done:"여보세요, 119죠? 도와주세요! 삐뽀삐뽀 구급차가 출발했어요!",sec:2.5}},
+ teeth:{3:{type:"tap",e:"🦠",n:6,say:"세균을 톡톡 눌러서 치카치카 쫓아내요!",done:"세균이 모두 도망갔어요! 이빨이 반짝반짝!",fx:"🫧"}},
+ share:{2:{type:"drag",items:["🍪","🍪","🍪","🍪"],to:"🧺",say:"쿠키를 바구니에 쏙쏙 담아요! 손가락으로 끌어다 넣어요!",done:"쿠키를 다 담았어요! 친구들한테 나눠 주러 가요!"}},
+ honest:{3:{type:"tap",e:"🌱",n:3,say:"새싹을 톡톡 눌러서 물을 주세요!",done:"짜잔! 예쁜 해바라기가 피었어요!",fx:"💧",after:"🌻"}},
+ veggie:{2:{type:"drag",items:["🥕","🥦","🌽"],to:"⛄",say:"채소를 눈사람 입에 쏙 넣어 줘요!",done:"아삭아삭 냠냠! 눈사람이 채소를 다 먹었어요!"}},
+ lost:{2:{type:"hold",e:"📢",label:"방송 꾹!",say:"확성기를 꾹 누르고 있으면 엄마를 찾는 방송이 나와요!",done:"안내 방송! 아기 오리 엄마를 찾습니다! 꽥꽥!",sec:2.5}},
+ tidy:{2:{type:"drag",items:["🧸","🚂","🧩","🎨"],to:"📦",say:"장난감을 끌어다가 상자에 쏙쏙 정리해요!",done:"정리 끝! 방이 반짝반짝해졌어요!"}},
+ thanks:{1:{type:"tap",e:"💖",n:5,say:"편지에 하트를 톡톡 그려 넣어요!",done:"사랑이 가득한 편지 완성!",fx:"✨"}},
+ dadeyes:{2:{type:"tap",e:"🌳",n:5,say:"멀리 있는 초록 나무를 톡톡 찾아봐요!",done:"초록 나무를 보니 아빠 눈이 시원해졌어요!",fx:"✨"}},
+ dadbike:{3:{type:"hold",e:"🚲",label:"페달 꾹!",say:"꾹 누르고 있으면 페달을 밟아요! 힘내라 준이!",done:"쌩쌩! 준이가 혼자서도 잘 달려요!",sec:3}},
+ dadbday:{1:{type:"tap",e:"🎈",n:5,say:"풍선을 톡톡 눌러서 크게 불어요!",done:"풍선이 다 준비됐어요! 후우~",fx:"💨"}}};
+Object.entries(GAMES).forEach(([id,m])=>{const st=STORIES.find(z=>z.id===id);if(st)Object.entries(m).forEach(([i,g])=>{if(st.pages[i])st.pages[i].game=g;});});
 // ---------- library ----------
 function startLibrary(){
   mode="library";clearGame();show(null);field.className="library";hud("📚 동화 도서관");
@@ -4241,10 +4281,10 @@ function startStory(id){
       chEls.forEach(e=>e.classList.remove("talk"));
       if(el2){el2.classList.add("talk");const b=el2.querySelector(".sb-bub");b.textContent=t;b.hidden=false;if(emo){const m=el2.querySelector(".sb-emo");m.textContent=emo;m.hidden=false;m.classList.remove("go");void m.offsetWidth;m.classList.add("go");}
         if(CHAR[who].bark)sfx.bark();}
-      await speakAs(who,t);
+      await speakAs(who,t,emo);
       if(el2){el2.classList.remove("talk");el2.querySelector(".sb-bub").hidden=true;}
       await new Promise(r=>timers.push(setTimeout(r,280)));}
-    if(my===token)quiz(pg,my);
+    if(my!==token)return;if(pg.game){await runGame(pg.game,my);if(my!==token)return;}quiz(pg,my);
   }
   function showPage(i,dir){
     pi=Math.max(0,Math.min(S.pages.length-1,i));const pg=S.pages[pi];const my=++token;try{speechSynthesis.cancel();}catch(e){}
@@ -4257,16 +4297,46 @@ function startStory(id){
     noEl.textContent=`${pi+1} / ${S.pages.length}`;quizEl.innerHTML="";nextB.hidden=!solved[pi];
     playLines(pg,my);
   }
+  function runGame(g,my){return new Promise(res=>{
+    const lay=el(`<div class="sb-game"><div class="sg-chip">🎮 ${g.say}</div></div>`);pageEl.appendChild(lay);const chip=lay.querySelector(".sg-chip");
+    const KO=["하나","둘","셋","넷","다섯","여섯","일곱","여덟"];let cnt=0;const N=g.type==="drag"?g.items.length:g.n||1;
+    textEl.innerHTML=`<span class="on nar">🎮 ${g.say}</span>`;speakAs("narr",g.say,"😄");
+    const finish=async()=>{lay.classList.add("done");sfx.yay();pageEl.querySelectorAll(".sb-ch").forEach(c=>{c.classList.remove("cheer2");void c.offsetWidth;c.classList.add("cheer2");});
+      if(g.after){const a=el(`<span class="sg-after">${g.after}</span>`);lay.appendChild(a);}
+      for(let i=0;i<10;i++){const s2=el(`<i class="dk-heart">${["⭐","✨","🎉"][i%3]}</i>`);s2.style.left=(10+Math.random()*80)+"%";pageEl.appendChild(s2);setTimeout(()=>s2.remove(),2000);}
+      textEl.innerHTML=`<span class="on nar">🎉 ${g.done}</span>`;await speakAs("narr",g.done,"🎉");setTimeout(()=>lay.remove(),300);res();};
+    const hit=(x,y)=>{if(my!==token)return;cnt++;chip.textContent=`🎮 ${cnt} / ${N}`;speakAs("narr",KO[cnt-1]||String(cnt),"😄");tone(600+cnt*90,.15,"triangle",.14);
+      const f=el(`<span class="sg-poof" style="left:${x}%;top:${y}%">${g.fx||"✨"}</span>`);lay.appendChild(f);setTimeout(()=>f.remove(),700);if(cnt>=N)setTimeout(finish,500);};
+    if(g.type==="tap"){for(let i=0;i<N;i++){const x=8+((i*37+13)%74),y=18+((i*29+7)%52);const t=el(`<button class="sg-t" style="left:${x}%;top:${y}%;animation-delay:${i*.15}s">${g.e}</button>`);lay.appendChild(t);
+        t.onpointerdown=e=>{e.stopPropagation();if(t.dataset.g)return;t.dataset.g=1;t.classList.add("gone");hit(x,y);};}}
+    if(g.type==="hold"){const b=el(`<button class="sg-hold"><span class="sg-he">${g.e}</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="9"/><circle class="rg" cx="50" cy="50" r="44" fill="none" stroke="#ff5fa8" stroke-width="9" stroke-dasharray="276" stroke-dashoffset="276" transform="rotate(-90 50 50)"/></svg><b>${g.label}</b></button>`);lay.appendChild(b);
+      let held=false,prog=0,lastS=0;const rg=b.querySelector(".rg");const dn=e=>{e.preventDefault();e.stopPropagation();held=true;b.classList.add("on");},up=()=>{held=false;b.classList.remove("on");};
+      b.addEventListener("pointerdown",dn);b.addEventListener("pointerup",up);b.addEventListener("pointerleave",up);b.addEventListener("pointercancel",up);
+      const iv=setInterval(()=>{if(my!==token||!lay.isConnected){clearInterval(iv);return;}if(!held)return;prog+=.05;rg.style.strokeDashoffset=276*(1-Math.min(1,prog/(g.sec||3)));
+        if(Math.floor(prog*2)>lastS){lastS=Math.floor(prog*2);tone(400+lastS*60,.08,"triangle",.1);}if(prog>=(g.sec||3)){clearInterval(iv);b.classList.add("gone");finish();}},50);timers.push(iv);}
+    if(g.type==="drag"){const tgt=el(`<div class="sg-tgt">${g.to}</div>`);lay.appendChild(tgt);
+      g.items.forEach((e2,i)=>{const sx=8+i*(80/Math.max(1,g.items.length-1||1)),sy=74;const it=el(`<span class="sg-it" style="left:${Math.min(84,sx)}%;top:${sy}%;animation-delay:${i*.12}s">${e2}</span>`);lay.appendChild(it);
+        let drag=null;it.addEventListener("pointerdown",e=>{if(it.dataset.g)return;e.preventDefault();e.stopPropagation();try{it.setPointerCapture(e.pointerId);}catch(_){}const r=lay.getBoundingClientRect();drag={r};it.classList.add("drag");tone(700,.06,"sine",.08);});
+        it.addEventListener("pointermove",e=>{if(!drag)return;const r=drag.r;it.style.left=((e.clientX-r.left)/r.width*100-6)+"%";it.style.top=((e.clientY-r.top)/r.height*100-6)+"%";});
+        const end=e=>{if(!drag)return;drag=null;it.classList.remove("drag");const a=it.getBoundingClientRect(),b2=tgt.getBoundingClientRect();
+          if(Math.hypot(a.left+a.width/2-(b2.left+b2.width/2),a.top+a.height/2-(b2.top+b2.height/2))<b2.width*.75){it.dataset.g=1;it.classList.add("in");tgt.classList.remove("gulp");void tgt.offsetWidth;tgt.classList.add("gulp");
+            const lr=lay.getBoundingClientRect();hit((b2.left-lr.left)/lr.width*100+4,(b2.top-lr.top)/lr.height*100);}
+          else{it.style.left=Math.min(84,sx)+"%";it.style.top=sy+"%";sfx.boo();}};
+        it.addEventListener("pointerup",end);it.addEventListener("pointercancel",end);});}
+  });}
   function quiz(pg,my){
-    const q=pg.quiz;quizEl.innerHTML=`<div class="gq-q">❓ ${q.q}</div><div class="gq-o">${q.opts.map(([t,e],k)=>`<button class="gq-b" data-k="${k}" style="animation-delay:${k*.12}s"><span>${e}</span>${t}</button>`).join("")}</div>`;
-    speakAs("narr",q.q);
-    quizEl.querySelectorAll(".gq-b").forEach(b=>b.onclick=async()=>{if(my!==token||solved[pi]===2)return;const ok=q.opts[+b.dataset.k][2];
+    const q=pg.quiz;quizEl.innerHTML=`<div class="gq-q">❓ ${q.q} <button class="gq-say">🔊</button></div><div class="gq-o">${q.opts.map(([t,e],k)=>`<button class="gq-b" data-k="${k}" style="animation-delay:${k*.12}s"><span>${e}</span>${t}</button>`).join("")}</div>`;
+    const ORD=["첫 번째","두 번째","세 번째"];let qtok=0;
+    const readAll=async()=>{const me2=++qtok;await speakAs("narr",q.q,"❗");const bs=[...quizEl.querySelectorAll(".gq-b")];
+      for(let k=0;k<bs.length;k++){if(my!==token||me2!==qtok||solved[pi]===2)return;bs[k].classList.add("reading");await speakAs("narr",`${ORD[k]}, ${q.opts[k][0]}!`,"😄");bs[k].classList.remove("reading");}};
+    readAll();quizEl.querySelector(".gq-say").onclick=e=>{e.stopPropagation();readAll();};
+    quizEl.querySelectorAll(".gq-b").forEach(b=>b.onclick=async()=>{if(my!==token||solved[pi]===2)return;qtok++;quizEl.querySelectorAll(".gq-b").forEach(x=>x.classList.remove("reading"));const ok=q.opts[+b.dataset.k][2];const otxt=q.opts[+b.dataset.k][0];
       if(ok){b.classList.add("ok");if(!solved[pi]){stars++;ov.querySelector(".gp-stars").textContent=`⭐ ${stars}`;}solved[pi]=2;sfx.yay();
         if(q.all)quizEl.querySelectorAll(".gq-b").forEach(x=>x.classList.add("ok"));
         pageEl.querySelectorAll(".sb-ch").forEach(c=>{c.classList.remove("cheer2");void c.offsetWidth;c.classList.add("cheer2");});
         for(let i=0;i<8;i++){const s=el(`<i class="dk-heart">${["⭐","✨","💖"][i%3]}</i>`);s.style.left=(10+Math.random()*80)+"%";pageEl.appendChild(s);setTimeout(()=>s.remove(),2000);}
-        textEl.innerHTML=`<span class="on nar">✅ ${q.ok}</span>`;await speakAs("narr",q.ok);if(my!==token)return;nextB.hidden=false;nextB.classList.add("glow");if(pi===S.pages.length-1)theEnd();}
-      else{b.classList.add("no");sfx.boo();textEl.innerHTML=`<span class="on nar">🤔 ${q.no}</span>`;speakAs("narr",q.no);setTimeout(()=>b.classList.remove("no"),600);}});
+        textEl.innerHTML=`<span class="on nar">✅ ${q.ok}</span>`;await speakAs("narr",q.all?q.ok:`${otxt}! ${q.ok}`,"🎉");if(my!==token)return;nextB.hidden=false;nextB.classList.add("glow");if(pi===S.pages.length-1)theEnd();}
+      else{b.classList.add("no");sfx.boo();textEl.innerHTML=`<span class="on nar">🤔 ${q.no}</span>`;speakAs("narr",`${otxt}? 음~ ${q.no}`,"🥺");setTimeout(()=>b.classList.remove("no"),600);}});
   }
   function theEnd(){
     try{const d=JSON.parse(localStorage.getItem("storyDone")||"{}");d[S.id]=Math.max(d[S.id]||0,stars);localStorage.setItem("storyDone",JSON.stringify(d));}catch(e){}
