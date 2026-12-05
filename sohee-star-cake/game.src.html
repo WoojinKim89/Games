@@ -902,7 +902,7 @@ h1{color:#fff;font-size:clamp(28px,7vw,56px);text-align:center;margin:0;text-sha
 <div id="menu" class="screen" style="background:linear-gradient(#ffe0ef,#d9c4ff)">
   <h1 style="color:#7a3fa0;text-shadow:0 4px 0 #fff">무슨 놀이 할까?</h1>
   <div class="grid4">
-    <button class="pick wide feature library" id="goLibrary"><span class="pp"><span style="font-size:clamp(40px,10vw,64px);line-height:1">📚🐰🐶🍪⛄</span></span>📚 동화 도서관 (8권 · 퀴즈 · 교훈)</button>
+    <button class="pick wide feature library" id="goLibrary"><span class="pp"><span style="font-size:clamp(40px,10vw,64px);line-height:1">📚🐰🐶🍪⛄</span></span>📚 동화 도서관 (11권 · 퀴즈 · 교훈)</button>
     <button class="pick wide feature grandpa" id="goGrandpa"><span class="pp"><span style="font-size:clamp(40px,10vw,64px);line-height:1">👴🐰🏥🚤</span></span>📖 할아버지와 토끼 (동화 퀴즈)</button>
     <button class="pick wide feature duck" id="goDuck"><span class="pp"><span style="font-size:clamp(40px,10vw,64px);line-height:1">🦆🩹🧚‍♀️💖🏠</span></span>🦆 오리 코피 대소동</button>
     <button class="pick wide feature quake" id="goQuake"><span class="pp"><span style="font-size:clamp(40px,10vw,64px);line-height:1">🚨🏃🚓🚑</span></span>🚨 지진 대피 대작전</button>
@@ -4013,12 +4013,32 @@ function speakAs(role,text){return new Promise(res=>{let done=false;const fin=()
   setTimeout(fin,Math.max(1800,text.length*165));});}
 // ---------- characters ----------
 const _cache={};const cache=(k,f)=>_cache[k]||(_cache[k]=f());
+const DAD_SVG=(o={})=>`<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="100" cy="292" rx="62" ry="8" fill="rgba(0,0,0,.15)"/>
+  <rect x="74" y="200" width="22" height="84" rx="9" fill="#3a4a7a"/><rect x="104" y="200" width="22" height="84" rx="9" fill="#3a4a7a"/>
+  <ellipse cx="84" cy="286" rx="17" ry="7" fill="#2b2b3a"/><ellipse cx="116" cy="286" rx="17" ry="7" fill="#2b2b3a"/>
+  <path d="M54 122Q100 104 146 122L152 210Q100 222 48 210Z" fill="${o.apron?"#ffb3cf":o.shirt||"#5b8fd8"}" stroke="#2f5a9a" stroke-width="3"/>
+  ${o.apron?`<path d="M74 130h52v70H74z" fill="#fff" opacity=".85"/><text x="100" y="172" text-anchor="middle" font-size="24">💖</text>`:`<path d="M88 120l12 18l12 -18" fill="#fff" stroke="#2f5a9a" stroke-width="2"/>`}
+  ${o.wave?`<path d="M56 130Q30 100 34 70" stroke="#f2c9a8" stroke-width="18" stroke-linecap="round" fill="none"/><circle cx="34" cy="64" r="10" fill="#f2c9a8"/>`:`<path d="M56 130Q34 166 42 206" stroke="#f2c9a8" stroke-width="18" stroke-linecap="round" fill="none"/>`}
+  ${o.hug?`<path d="M144 130Q176 150 186 186" stroke="#f2c9a8" stroke-width="18" stroke-linecap="round" fill="none"/>`:`<path d="M144 130Q166 166 158 206" stroke="#f2c9a8" stroke-width="18" stroke-linecap="round" fill="none"/>`}
+  ${o.phone?`<rect x="150" y="186" width="20" height="32" rx="4" fill="#222"/><rect x="153" y="190" width="14" height="22" fill="#7fd6ff"/>`:""}
+  ${o.umbrella?`<path d="M160 200L160 40" stroke="#5a4a3a" stroke-width="5"/><path d="M90 60Q160 -10 230 60Z" fill="#ffd34d" stroke="#e0a100" stroke-width="3"/>`:""}
+  <rect x="90" y="96" width="20" height="20" rx="6" fill="#f2c9a8"/>
+  <circle cx="100" cy="64" r="40" fill="#f7d6bd" stroke="#e0b494" stroke-width="2"/>
+  <path d="M60 58Q62 20 100 22Q140 20 140 58Q130 40 112 42Q90 30 70 46Z" fill="#2a1d18"/>
+  ${o.glasses?`<circle cx="84" cy="64" r="12" fill="rgba(200,230,255,.4)" stroke="#2a1d18" stroke-width="3"/><circle cx="116" cy="64" r="12" fill="rgba(200,230,255,.4)" stroke="#2a1d18" stroke-width="3"/><path d="M96 64h8" stroke="#2a1d18" stroke-width="3"/>`:""}
+  ${o.tired?`<path d="M76 66q8 6 16 0M108 66q8 6 16 0" stroke="#2b1f2b" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="84" cy="74" r="5" fill="#ff8a8a" opacity=".6"/><circle cx="116" cy="74" r="5" fill="#ff8a8a" opacity=".6"/>`:`<circle cx="84" cy="64" r="4.5" fill="#2b1f2b"/><circle cx="116" cy="64" r="4.5" fill="#2b1f2b"/><circle cx="86" cy="62" r="1.5" fill="#fff"/><circle cx="118" cy="62" r="1.5" fill="#fff"/>`}
+  <path d="M76 52q8 -5 16 0M108 52q8 -5 16 0" stroke="#2a1d18" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M100 70q-4 8 0 10" stroke="#d99a7a" stroke-width="3" fill="none"/>
+  ${o.sad?`<path d="M88 92q12 -8 24 0" stroke="#8a4a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`:`<path d="M84 86q16 14 32 0" stroke="#8a4a3a" stroke-width="3.5" fill="#fff" stroke-linecap="round"/>`}
+  <ellipse cx="70" cy="80" rx="7" ry="4" fill="#ff9ab0" opacity=".45"/><ellipse cx="130" cy="80" rx="7" ry="4" fill="#ff9ab0" opacity=".45"/>
+</svg>`;
 const CHAR={
   soi:{n:"소이",h:()=>`<img src="${cache("soi",()=>kidPNG("sohee"))}">`},
   jun:{n:"준이",h:()=>`<img src="${cache("jun",()=>kidPNG("jun"))}">`},
   rion:{n:"리온",h:()=>`<img src="${cache("rion",()=>dogPNG())}">`,bark:1},
   mom:{n:"엄마",h:()=>`<img class="round" src="${IMG.eunface}">`},
-  dad:{n:"아빠",h:()=>`<span class="ch-emo">👨</span>`},
+  dad:{n:"아빠",h:(o)=>DAD_SVG(o||{})},
   elsa:{n:"엘사",h:()=>`<img class="soft" src="${IMG.elsa2}">`},
   cind:{n:"신데렐라",h:()=>`<img src="${IMG.cinderella}">`},
   santa:{n:"산타 할아버지",h:()=>`<img class="round" src="${IMG.santaface}">`},
@@ -4036,6 +4056,45 @@ const CHAR={
 // ---------- the stories ----------
 // page: {bg, fx, cast:[{c,x,y,w,in,idle,o,flip}], props:[{e,x,y,w,cls}], lines:[[who,text,emo]], quiz:{q,opts:[[t,e,ok]],ok,no,all}}
 const STORIES=[
+ {id:"dadeyes",title:"아빠 눈이 빨개졌어요",cover:"👨📱👀",col:"#5b8fd8",moral:"휴대폰과 TV는 조금만! 오래 보면 눈이 아파요. 가끔 먼 곳을 보고 눈을 쉬게 해 주세요.",pages:[
+  {bg:"home",fx:"none",cast:[{c:"dad",o:{phone:1},x:30,y:16,w:36,in:"slideR",idle:"breathe"},{c:"soi",x:4,y:34,w:24,in:"hopIn",idle:"bounce"}],props:[{e:"📺",x:76,y:30,w:14}],
+   lines:[["narr","아빠가 소파에 앉아 휴대폰을 계속계속 보고 있었어요."],["soi","아빠! 나랑 놀아 줘요!","🥺"],["dad","잠깐만, 소이야. 이것만 보고...","📱"]],
+   quiz:{q:"휴대폰을 너무 오래 보면 어떻게 될까요?",opts:[["눈이 아파요","😣",1],["키가 커져요","📏",0]],ok:"딩동댕! 오래 보면 눈이 피곤하고 아파요.",no:"키는 잘 먹고 잘 자야 커요! 다시 골라 볼까요?"}},
+  {bg:"home",fx:"none",cast:[{c:"dad",o:{tired:1,sad:1},x:30,y:16,w:36,in:"popIn",idle:"shake"},{c:"soi",x:4,y:34,w:24,in:"popIn",idle:"breathe"}],props:[{e:"💫",x:52,y:8,w:10,cls:"float"}],
+   lines:[["narr","한참 뒤, 아빠가 눈을 비비며 말했어요."],["dad","아이고, 눈이 따갑고 빨개졌네... 앞이 뿌옇다.","😣"],["soi","아빠 눈이 토끼 눈처럼 빨개요!","😮"]],
+   quiz:{q:"눈이 따가울 때 손으로 마구 비비면?",opts:[["안 돼요, 세균이 들어가요","🙅",1],["좋아요, 막 비벼요","👐",0]],ok:"맞아요! 손으로 비비면 세균이 들어갈 수 있어요.",no:"손에는 세균이 있어서 눈이 더 아파요! 다시 볼까요?"}},
+  {bg:"meadow",fx:"leaves",cast:[{c:"soi",x:6,y:30,w:24,in:"slideL",idle:"bounce"},{c:"dad",x:50,y:14,w:34,in:"slideR",idle:"breathe"}],props:[{e:"🌳",x:76,y:4,w:16},{e:"🦋",x:40,y:10,w:8,cls:"float"}],
+   lines:[["soi","아빠, 눈 쉬는 방법 알아요! 창밖 먼 곳의 초록 나무를 보는 거예요!","💡"],["dad","그래? 저 멀리 나무를 볼까... 와, 눈이 시원해진다!","🌳"]],
+   quiz:{q:"눈을 쉬게 하려면 어디를 보면 좋을까요?",opts:[["먼 곳의 초록 나무","🌳",1],["휴대폰 화면 가까이","📱",0]],ok:"딩동댕! 먼 곳의 초록색을 보면 눈이 쉬어요.",no:"화면을 가까이 보면 눈이 더 피곤해요! 다시 볼까요?"}},
+  {bg:"meadow",fx:"hearts",cast:[{c:"dad",o:{hug:1},x:40,y:14,w:36,in:"popIn",idle:"bounce"},{c:"soi",x:6,y:30,w:24,in:"popIn",idle:"bounce"},{c:"rion",x:70,y:56,w:24,in:"hopIn",idle:"wag"}],props:[{e:"⚽",x:30,y:70,w:10,cls:"roll"}],
+   lines:[["dad","소이야, 고마워! 이제 휴대폰은 조금만 보고, 소이랑 많이 놀게!","💖"],["soi","야호! 아빠랑 공놀이다!","😆"],["rion","멍멍! 나도 나도!","🐶"]],
+   quiz:{q:"우리 가족 '화면 약속'으로 좋은 것은?",opts:[["조금 보고 쉬기","⏰",1],["하루 종일 보기","📺",0]],ok:"맞아요! 조금 보고 쉬고, 가족이랑 함께 놀아요!",no:"하루 종일 보면 눈도 몸도 피곤해요. 다시 골라 볼까요?"}}]},
+ {id:"dadbike",title:"아빠와 두발자전거",cover:"👨🚲💪",col:"#2ea05a",moral:"넘어져도 괜찮아요! 다시 일어나서 도전하면 할 수 있어요. 자전거를 탈 땐 꼭 헬멧을 써요.",pages:[
+  {bg:"park",fx:"balloons",cast:[{c:"dad",x:50,y:14,w:34,in:"slideR",idle:"breathe"},{c:"jun",x:8,y:32,w:24,in:"hopIn",idle:"bounce"}],props:[{e:"🚲",x:30,y:56,w:22,cls:"pop"}],
+   lines:[["jun","아빠! 나도 두발자전거 타고 싶어요!","🚲"],["dad","좋아, 준아! 그 전에 꼭 챙길 게 있어.","☝️"]],
+   quiz:{q:"자전거 탈 때 꼭 써야 하는 것은?",opts:[["헬멧","⛑️",1],["왕관","👑",0]],ok:"딩동댕! 머리를 보호하는 헬멧을 꼭 써요!",no:"왕관은 머리를 지켜주지 못해요! 다시 볼까요?"}},
+  {bg:"park",fx:"none",cast:[{c:"jun",x:30,y:36,w:26,in:"fallOver"}],props:[{e:"🚲",x:56,y:60,w:20,cls:"tilt"},{e:"💥",x:34,y:62,w:10,cls:"pop"}],
+   lines:[["narr","준이가 페달을 밟자... 흔들흔들, 꽈당! 넘어졌어요."],["jun","으앙... 무릎이 아파. 이제 안 탈래!","😭"]],
+   quiz:{q:"넘어졌을 때 준이는 어떻게 하면 좋을까요?",opts:[["다시 해 봐요","💪",1],["영영 포기해요","🏳️",0]],ok:"맞아요! 넘어져도 다시 일어나면 할 수 있어요.",no:"한 번 넘어졌다고 포기하면 아쉬워요! 다시 볼까요?"}},
+  {bg:"park",fx:"sparkle",cast:[{c:"dad",o:{hug:1},x:40,y:14,w:34,in:"popIn",idle:"breathe"},{c:"jun",x:8,y:32,w:24,in:"popIn",idle:"breathe"}],props:[{e:"🩹",x:28,y:60,w:10,cls:"pop"}],
+   lines:[["dad","괜찮아, 준아. 아빠도 처음엔 백 번도 넘게 넘어졌단다.","🤗"],["dad","아빠가 뒤에서 꼭 잡아 줄게. 다시 해 볼까?"],["jun","정말요? 그럼... 다시 해 볼래요!","😤"]],
+   quiz:{q:"넘어져서 생긴 작은 상처에는 무엇을 붙일까요?",opts:[["반창고","🩹",1],["스티커","⭐",0]],ok:"딩동댕! 깨끗이 씻고 반창고를 붙여요.",no:"스티커는 상처를 지켜주지 못해요! 다시 볼까요?"}},
+  {bg:"park",fx:"hearts",cast:[{c:"jun",x:26,y:30,w:26,in:"sailIn",idle:"bounce"},{c:"dad",o:{wave:1},x:62,y:14,w:32,in:"popIn",idle:"bounce"}],props:[{e:"🚲",x:22,y:56,w:24,cls:"rock"},{e:"🎉",x:6,y:10,w:12,cls:"pop"}],
+   lines:[["narr","아빠가 살짝 손을 놓았어요. 그런데... 준이가 혼자 쌩쌩 달려요!"],["jun","아빠! 나 혼자 타고 있어요! 우와아!","🤩"],["dad","해냈구나, 준아! 넘어져도 포기하지 않은 덕분이야!","👏"]],
+   quiz:{q:"준이가 자전거를 탈 수 있게 된 비결은?",opts:[["포기하지 않은 마음","💪",1],["마법 주문","🪄",0]],ok:"맞아요! 포기하지 않고 계속 연습했기 때문이에요!",no:"마법이 아니라 준이의 노력이에요! 다시 볼까요?"}}]},
+ {id:"dadbday",title:"아빠 생일 깜짝 파티",cover:"👨🎂🎁",col:"#ff7fb6",moral:"사랑하는 마음은 말과 행동으로 표현해요. 작은 그림 한 장도 큰 선물이 될 수 있어요.",pages:[
+  {bg:"home",fx:"sparkle",cast:[{c:"soi",x:6,y:30,w:24,in:"slideL",idle:"breathe"},{c:"jun",x:36,y:30,w:24,in:"slideL",idle:"breathe"},{c:"mom",x:66,y:22,w:24,in:"slideR",idle:"breathe"}],props:[{e:"🤫",x:46,y:12,w:10,cls:"float"}],
+   lines:[["mom","쉿! 오늘은 아빠 생일이야. 우리 깜짝 파티 할까?","🤫"],["soi","좋아요! 아빠 몰래 준비해요!","😆"],["jun","나는 풍선 불래!","🎈"]],
+   quiz:{q:"깜짝 파티는 어떻게 준비할까요?",opts:[["몰래 살금살금","🤫",1],["아빠한테 다 말해요","📢",0]],ok:"딩동댕! 깜짝 파티는 몰래 준비해요!",no:"다 말하면 깜짝이 아니에요~ 다시 볼까요?"}},
+  {bg:"kitchen",fx:"balloons",cast:[{c:"soi",x:6,y:30,w:24,in:"popIn",idle:"bounce"},{c:"jun",x:62,y:30,w:24,in:"popIn",idle:"bounce"},{c:"rion",x:36,y:56,w:22,in:"hopIn",idle:"wag"}],props:[{e:"🎂",x:38,y:30,w:16,cls:"pop"},{e:"🖍️",x:14,y:66,w:8}],
+   lines:[["soi","나는 아빠 얼굴을 그려서 편지를 쓸 거야. 아빠 사랑해요!","🖍️"],["jun","풍선 다 불었다! 후우~","🎈"],["rion","멍! 나는 케이크 지킬게! 안 먹을게... 아마도!","🤤"]],
+   quiz:{q:"돈이 없어도 줄 수 있는 멋진 선물은?",opts:[["직접 그린 그림 편지","💌",1],["아무것도 없어요","🤷",0]],ok:"맞아요! 마음을 담은 그림 편지는 최고의 선물이에요!",no:"마음을 담으면 무엇이든 선물이 돼요! 다시 볼까요?"}},
+  {bg:"home",fx:"hearts",cast:[{c:"dad",o:{wave:1},x:36,y:14,w:34,in:"slideR",idle:"shake"},{c:"soi",x:4,y:30,w:22,in:"popIn",idle:"bounce"},{c:"jun",x:74,y:30,w:22,in:"popIn",idle:"bounce"}],props:[{e:"🎉",x:20,y:6,w:12,cls:"pop"},{e:"🎊",x:70,y:6,w:12,cls:"pop"}],
+   lines:[["narr","딸깍! 아빠가 문을 열고 들어왔어요."],["soi","서프라이즈! 아빠 생일 축하해요!","🎉"],["dad","우와! 이게 다 뭐야? 아빠 정말 깜짝 놀랐다!","😲"]],
+   quiz:{q:"생일인 사람에게 뭐라고 말할까요?",opts:[["생일 축하해요","🎂",1],["잘 자요","🌙",0]],ok:"딩동댕! 생일 축하해요! 하고 말해요.",no:"잘 자요는 밤 인사예요~ 다시 볼까요?"}},
+  {bg:"home",fx:"hearts",cast:[{c:"dad",o:{hug:1},x:36,y:14,w:34,in:"popIn",idle:"bounce"},{c:"soi",x:4,y:30,w:22,in:"popIn",idle:"bounce"},{c:"jun",x:74,y:30,w:22,in:"popIn",idle:"bounce"},{c:"mom",x:4,y:2,w:16,in:"popIn",idle:"breathe"}],props:[{e:"💌",x:24,y:58,w:12,cls:"pop"}],
+   lines:[["dad","소이가 그린 그림이 세상에서 제일 멋진 선물이야. 고마워, 우리 가족 사랑해!","😭"],["jun","아빠, 우리도 사랑해요! 꼭 안아 주세요!","🤗"],["narr","아빠는 소이와 준이를 꼭 안아 주었어요. 정말 행복한 생일이었답니다."]],
+   quiz:{q:"사랑하는 마음은 어떻게 표현할까요?",opts:[["사랑해요 말하고 안아 주기","🤗",1],["모른 척하기","😶",0]],ok:"맞아요! 사랑해요! 하고 꼭 안아 주면 마음이 전해져요.",no:"마음은 표현해야 알 수 있어요! 다시 볼까요?"}}]},
  {id:"grandpa",title:"할아버지와 토끼",cover:"👴🐰🚤",col:"#5fae6a",moral:"길을 걸을 때는 앞을 잘 보고 천천히! 다치면 꼭 어른에게 도움을 요청해요.",pages:[
   {bg:"meadow",fx:"petals",cast:[{c:"grandpa",x:6,y:26,w:40,in:"slideL",idle:"breathe"},{c:"bunny",x:58,y:44,w:28,in:"hopIn",idle:"hop"}],props:[{e:"🌳",x:78,y:4,w:16},{e:"🌼",x:4,y:82,w:7}],
    lines:[["narr","햇살 좋은 날, 할아버지가 지팡이를 짚고 숲길을 산책했어요."],["bunny","안녕하세요, 할아버지! 저랑 같이 놀아요!","💕"],["grandpa","허허, 귀여운 토끼로구나!"]],
