@@ -812,6 +812,16 @@ h1{color:#fff;font-size:clamp(28px,7vw,56px);text-align:center;margin:0;text-sha
 .sg-after{position:absolute;left:50%;top:40%;transform:translateX(-50%);font-size:24cqw;animation:sbPop .6s}
 .gq-say{background:#fff;border:2px solid #e0a100;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;vertical-align:middle}
 .gq-b.reading{border-color:#ffd34d;transform:scale(1.08);box-shadow:0 0 0 4px #fff59a,0 5px 0 #d8c4e6}
+#field.croc4{display:block;background:radial-gradient(circle at 80% 18%,#ffe9a8 0 40px,transparent 42px),linear-gradient(#ff9a5a,#ffcf8a 40%,#8fbf5a 40%,#6a9a3f)}
+#field.croc4::before{content:"🌋";position:absolute;left:6%;top:16%;font-size:min(26vw,150px);opacity:.75}
+#field.croc4::after{content:"🌴  🦕  🌴";position:absolute;right:4%;top:26%;font-size:min(10vw,54px);opacity:.7}
+.crocm.dinoMode{width:clamp(240px,62vw,380px)}
+.bun.babycroc span{font-size:.8em;filter:hue-rotate(20deg) saturate(1.3);animation-duration:.5s}
+.bun.babycroc.party{pointer-events:none;z-index:9}
+.quakeShake{animation:shake .1s linear infinite}
+.ping-arrive{background:linear-gradient(90deg,#ff9ad5,#b48cf0)!important;color:#fff!important;font-size:clamp(20px,5.4vw,30px)!important;white-space:normal!important}
+.ping-fly{position:fixed;left:0;top:0;height:clamp(70px,18vw,110px);z-index:40;pointer-events:none;animation:pingFly 3.2s ease-in-out forwards;filter:drop-shadow(0 0 12px #fff)}
+@keyframes pingFly{0%{transform:translate(var(--sx),var(--sy)) scale(.4)}35%{transform:translate(var(--tx),34vh) scale(1.2) rotate(-10deg)}65%{transform:translate(var(--tx),30vh) scale(1.1) rotate(10deg)}100%{transform:translate(var(--tx),110vh) scale(.6)}}
 /* short screens (phone landscape) */
 @media (max-height:520px){
  .screen{gap:8px;padding:8px;justify-content:flex-start}
@@ -1519,12 +1529,33 @@ const CROC_SVG=`<svg viewBox="0 0 300 180" aria-hidden="true">
  <path d="M212 34 q16 -10 30 0" stroke="#1b5e20" stroke-width="4" fill="none" stroke-linecap="round"/>
 </g>
 </svg>`;
+const DINO_SVG=`<svg viewBox="0 0 300 180" aria-hidden="true">
+<path d="M60 112Q10 108 -6 80Q24 100 40 96Q30 116 70 104Z" fill="#6a4fc0"/>
+<g fill="#ffb84d">${[[52,74],[76,62],[102,56],[128,56],[154,62],[176,72]].map(([x,y])=>`<path d="M${x-10} ${y+8}L${x} ${y-14}L${x+10} ${y+8}Z"/>`).join("")}</g>
+<ellipse cx="118" cy="112" rx="82" ry="50" fill="#8a6be0"/>
+<ellipse cx="124" cy="128" rx="56" ry="28" fill="#d8c8ff"/>
+<g fill="#7a5ad0"><rect x="64" y="146" width="30" height="34" rx="12"/><rect x="146" y="146" width="30" height="34" rx="12"/></g>
+<g fill="#fff"><circle cx="70" cy="180" r="4"/><circle cx="80" cy="181" r="4"/><circle cx="90" cy="180" r="4"/><circle cx="152" cy="180" r="4"/><circle cx="162" cy="181" r="4"/><circle cx="172" cy="180" r="4"/></g>
+<path d="M176 118q18 4 22 16" stroke="#7a5ad0" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M186 96Q236 98 286 102Q296 116 280 124Q236 128 192 122Z" fill="#7a5ad0"/>
+<g fill="#fff"><path d="M206 100l5 -8l5 8z"/><path d="M226 101l5 -8l5 8z"/><path d="M246 102l5 -8l5 8z"/><path d="M266 103l5 -8l5 8z"/></g>
+<path d="M200 120q40 8 70 -2" stroke="#ff7ab3" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g class="jaw">
+ <path d="M180 92Q178 30 232 26Q290 28 298 76Q300 96 284 98Q236 100 186 98Z" fill="#8a6be0"/>
+ <g fill="#fff"><path d="M206 97l5 9l5 -9z"/><path d="M226 98l5 9l5 -9z"/><path d="M246 98l5 9l5 -9z"/><path d="M266 98l5 9l5 -9z"/></g>
+ <circle cx="290" cy="68" r="3" fill="#3a2a6a"/><circle cx="282" cy="64" r="3" fill="#3a2a6a"/>
+ <g class="eyeo"><circle cx="238" cy="52" r="15" fill="#fff"/><circle cx="243" cy="52" r="8" fill="#2b2b2b"/><circle cx="246" cy="48" r="3" fill="#fff"/></g>
+ <path d="M222 34q16 -10 32 0" stroke="#4a2f8a" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <ellipse cx="262" cy="80" rx="9" ry="5" fill="#ff9ad5" opacity=".7"/>
+</g>
+</svg>`;
 function startCroc(){
   mode="croc";clearGame();show(null);
   const STAGES=[
     {n:"악어 괴물",bg:"croc",hp:10,sp:.75,filter:"",intro:"악어 괴물이 나타났어! 토끼를 구해주자!"},
     {n:"불꽃 악어",bg:"croc2",hp:14,sp:.95,filter:"hue-rotate(-105deg) saturate(1.5)",intro:"으악! 내 동생을 괴롭혔지? 불꽃 악어 형님이 나타났어!",fire:true},
-    {n:"왕 악어",bg:"croc3",hp:18,sp:1.1,filter:"hue-rotate(160deg) saturate(1.3)",intro:"이번엔 왕관 쓴 왕 악어님이 나타났어! 티니핑 힘을 모으자!",king:true}
+    {n:"왕 악어",bg:"croc3",hp:18,sp:1.1,filter:"hue-rotate(160deg) saturate(1.3)",intro:"이번엔 왕관 쓴 왕 악어님이 나타났어! 티니핑 힘을 모으자!",king:true},
+    {n:"공룡",bg:"croc4",hp:24,sp:1.05,filter:"",intro:"쿵! 쿵! 쿵! 큰일 났어! 공룡이 나타나서 아기 악어들이랑 토끼를 잡아먹으려고 해!",dino:true}
   ];
   let st=0,S0=STAGES[0],MAXHP=S0.hp,hp=MAXHP,rescued=0,belly=0,ended=false,paused=true,rionUsed=false,gauge=0;const GMAX=12;
   hud(`🐰 구출 0`);
@@ -1532,7 +1563,7 @@ function startCroc(){
   const gw=el(`<div class="gauge"><i></i><span>⭐ 합체 마법</span></div>`);field.appendChild(gw);
   const safe=el(`<div class="safe">🏡<span class="n">🐰 0</span></div>`);field.appendChild(safe);
   const C=el(`<div class="crocm"><div class="inner">${CROC_SVG}<div class="belly"></div><div class="kcrown" hidden>👑</div><div class="fire" hidden>🔥</div></div></div>`);field.appendChild(C);
-  const inner=C.querySelector(".inner"),bellyEl=C.querySelector(".belly"),svg=C.querySelector("svg");
+  const inner=C.querySelector(".inner"),bellyEl=C.querySelector(".belly");let svg=C.querySelector("svg");
   const crocW=()=>C.offsetWidth||260;
   const cr={x:-400,y:innerHeight*0.42,dir:1,stun:0,swipeAt:0};
   const buns=[];
@@ -1541,20 +1572,31 @@ function startCroc(){
   function setHp(){hpw.firstChild.style.width=`calc(${Math.max(0,hp)/MAXHP*100}% - 6px)`;}
   function setGauge(){gw.firstChild.style.width=`calc(${Math.min(gauge,GMAX)/GMAX*100}% - 6px)`;const full=gauge>=GMAX&&!ended&&!paused;superBtn.hidden=!full;gw.classList.toggle("full",gauge>=GMAX);}
   function addG(n){gauge=Math.min(GMAX,gauge+n);setGauge();if(gauge>=GMAX&&!superBtn.dataset.told){superBtn.dataset.told=1;say("합체 마법 준비 완료! 별 버튼을 눌러!");}}
-  function setBelly(){bellyEl.textContent="🐰".repeat(Math.min(belly,8));inner.style.transform=`scale(${(STAGES[st].king?1.15:1)+belly*0.07})`;}
+  function setBelly(){bellyEl.textContent=STAGES[st].dino?[...Array(Math.min(belly,8))].map((_,i)=>i%2?"🐊":"🐰").join(""):"🐰".repeat(Math.min(belly,8));inner.style.transform=`scale(${(STAGES[st].king?1.15:1)+belly*0.07})`;}
   function banner(txt,ms=2200){const b=el(`<div class="banner">${txt}</div>`);field.appendChild(b);setTimeout(()=>b.remove(),ms);}
   function startStage(i){
     st=i;const S=STAGES[i];MAXHP=S.hp;hp=MAXHP;rionUsed=false;setHp();field.className=S.bg;
     hpw.querySelector(".hpname").textContent=S.n;svg.style.filter=S.filter;
     C.querySelector(".kcrown").hidden=!S.king;C.querySelector(".fire").hidden=true;C.classList.remove("baby","love","stun","sleep","open");
     cr.x=-crocW()-40;cr.y=innerHeight*0.42;cr.stun=0;cr.swipeAt=performance.now()+9000;setBelly();
-    paused=true;banner(`${i+1}단계<br>${S.king?"👑":S.fire?"🔥":"🐊"} ${S.n} 등장!`);say(S.intro);
-    timers.push(setTimeout(()=>{paused=false;setGauge();},2200));
+    if(S.dino){svg.outerHTML=DINO_SVG;svg=C.querySelector("svg");C.classList.add("dinoMode");tone(90,1.2,"sawtooth",.28,0,45);tone(140,.9,"square",.12,.1,60);field.classList.add("quakeShake");setTimeout(()=>field.classList.remove("quakeShake"),1500);}
+    paused=true;banner(`${S.dino?"마지막 ":""}${i+1}단계<br>${S.dino?"🦖":S.king?"👑":S.fire?"🔥":"🐊"} ${S.n} 등장!`);say(S.intro);
+    if(S.dino){timers.push(setTimeout(pingsArrive,3600));for(let k=0;k<3;k++)timers.push(setTimeout(()=>addBun(true),2400+k*200));}
+    timers.push(setTimeout(()=>{paused=false;setGauge();},S.dino?6500:2200));
   }
-  function addBun(){
-    if(ended||paused||buns.filter(b=>!b.carrot).length>=5)return;
-    const gold=Math.random()<.18;
-    const b={gold,el:el(`<div class="bun${gold?" gold":""}"><span>🐇</span></div>`),x:30+Math.random()*(innerWidth-120),y:innerHeight*(0.38+Math.random()*0.3)};
+  window.__crocDbg={go:i=>startStage(i)};
+  function pingsArrive(){
+    const b2=el(`<div class="banner ping-arrive">💖 티니핑 친구들이 도와주러 왔어요! 💖</div>`);field.appendChild(b2);setTimeout(()=>b2.remove(),2600);
+    say("걱정 마! 하츄핑, 다이아나핑, 오로라핑, 이클립스핑이 도와주러 왔어! 아기 악어랑 토끼를 지켜 주자!");[523,659,784,1047,1319].forEach((f,i)=>tone(f,.25,"triangle",.14,i*.1));
+    IMG.pings.forEach((src,i)=>{const im=el(`<img class="ping-fly" src="${src}">`);im.style.setProperty("--sx",(i%2?110:-30)+"vw");im.style.setProperty("--sy",(i<2?-20:110)+"vh");im.style.setProperty("--tx",(12+i*20)+"vw");im.style.animationDelay=(i*.25)+"s";field.appendChild(im);setTimeout(()=>im.remove(),3400);});
+    // helpers keep helping during the dino fight
+    timers.push(setInterval(()=>{if(ended||paused||!STAGES[st].dino)return;const free=[...field.querySelectorAll(".pw:not(.cool)")];if(!free.length)return;const b3=free[Math.floor(Math.random()*free.length)];
+      const name=b3.textContent.replace(/[^가-힣]/g,"");bubble(b3.getBoundingClientRect().left,b3.getBoundingClientRect().top-40,`${name} 출동!`);b3.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));},6500));
+  }
+  function addBun(force){
+    if(ended||(!force&&paused)||buns.filter(b=>!b.carrot).length>=(STAGES[st].dino?6:5))return;
+    const baby=STAGES[st].dino&&(force||Math.random()<.45);const gold=!baby&&Math.random()<.18;
+    const b={gold,baby,el:el(`<div class="bun${gold?" gold":""}${baby?" babycroc":""}"><span>${baby?"🐊":"🐇"}</span></div>`),x:30+Math.random()*(innerWidth-120),y:innerHeight*(0.38+Math.random()*0.3)};
     b.el.style.left=b.x+"px";b.el.style.top=b.y+"px";field.appendChild(b.el);buns.push(b);
     b.el.onpointerdown=e=>{e.stopPropagation();save(b);};
   }
@@ -1578,6 +1620,7 @@ function startCroc(){
   function save(b){
     if(b.gone)return;b.gone=true;buns.splice(buns.indexOf(b),1);sfx.ding();b.el.onpointerdown=null;
     if(b.gold){[1047,1319,1568].forEach((f,i)=>tone(f,.15,"triangle",.15,i*.07));bubble(b.x,b.y-20,"황금 토끼! ⭐+3");addG(3);}
+    else if(b.baby){bubble(b.x,b.y-20,["아기 악어 구출!","고마워 엉엉!","살았다 악악!"][rescued%3]);addG(2);}
     else{bubble(b.x,b.y-20,["살았다!","고마워!","깡총!","휴~"][rescued%4]);addG(1);}
     toSafe(b.el,b.x,b.y);
   }
@@ -1631,14 +1674,15 @@ function startCroc(){
     C.classList.add("baby");sfx.yay();confetti();superBtn.hidden=true;
     const {x,y}=center();
     if(st<STAGES.length-1){
-      bubble(x,y,["으앙~ 형님 불러올 거야!","으앙~ 왕 악어님께 이를 거야!"][st]);
+      bubble(x,y,["으앙~ 형님 불러올 거야!","으앙~ 왕 악어님께 이를 거야!","잠깐! 땅이 흔들려... 쿵쿵쿵?!"][st]);
       say(`${st+1}단계 성공! 그런데... 뭔가 또 온다!`);
       timers.push(setTimeout(()=>{C.style.transition="left 1s";cr.x=innerWidth+50;C.style.left=cr.x+"px";},1500));
       timers.push(setTimeout(()=>{C.style.transition="";startStage(st+1);},3200));
     }else{
-      ended=true;bubble(x,y,"미안해~ 이제 당근만 먹을게 🥕");
-      say(`와! ${NAME[who]}랑 티니핑이 왕 악어까지 물리쳤다! 악어들이 착한 아기 악어가 됐어!`);
-      timers.push(setTimeout(()=>win(`${NAME[who]}랑 티니핑이 악어 3형제를 물리치고 토끼 ${rescued}마리를 구했다!`),4200));
+      ended=true;bubble(x,y,"미안해~ 배가 고파서 그랬어. 나도 친구 할래! 🦖💚");
+      say(`와! ${NAME[who]}랑 티니핑이 공룡까지 물리쳤다! 공룡도 착한 아기 공룡이 됐어! 아기 악어랑 토끼랑 다 같이 친구가 됐어요!`);
+      for(let k=0;k<4;k++){const f=el(`<div class="bun babycroc party"><span>${["🐊","🐰","🐊","🐰"][k]}</span></div>`);f.style.left=(x-140+k*70)+"px";f.style.top=(y+60)+"px";field.appendChild(f);}
+      timers.push(setTimeout(()=>win(`${NAME[who]}랑 티니핑이 악어 3형제와 공룡까지 물리치고 아기 악어와 토끼 ${rescued}마리를 지켰어요!`),5200));
     }
   }
   // ping powers
@@ -1661,7 +1705,8 @@ function startCroc(){
   });
   field.onpointerdown=e=>{if(e.target.closest(".home"))return;tone(500,.08,"sine",.1,0,250);};
   function tailSwipe(){
-    cr.stun=performance.now()+900;C.classList.add("stun");const {x,y}=center();bubble(x,y-70,STAGES[st].fire?"불꽃 꼬리 휘두르기!":"꼬리 휘두르기!");
+    cr.stun=performance.now()+900;C.classList.add("stun");const {x,y}=center();bubble(x,y-70,STAGES[st].dino?"쿵쿵! 공룡 발구르기!":STAGES[st].fire?"불꽃 꼬리 휘두르기!":"꼬리 휘두르기!");
+    if(STAGES[st].dino){tone(70,.6,"sawtooth",.25,0,35);field.classList.add("quakeShake");setTimeout(()=>field.classList.remove("quakeShake"),700);}
     tone(200,.4,"sawtooth",.15,0,90);
     for(const b of buns){if(b.carrot)continue;if(Math.hypot(b.x-x,b.y-y)<260){b.x=30+Math.random()*(innerWidth-120);b.y=innerHeight*(0.35+Math.random()*0.33);b.el.style.left=b.x+"px";b.el.style.top=b.y+"px";}}
   }
@@ -1681,7 +1726,7 @@ function startCroc(){
           if(d<45){
             tgt.gone=true;buns.splice(buns.indexOf(tgt),1);tgt.el.remove();C.classList.remove("open");C.querySelector(".fire").hidden=true;
             if(tgt.carrot){sfx.munch();hit(1,"carrot");}
-            else{belly++;setBelly();sfx.munch();bubble(mx,my-50,tgt.gold?"냠! 황금 토끼다~":"냠! 토끼 맛있다~");if(Math.random()<.4)say("앗! 악어가 토끼를 먹었어! 티니핑, 도와줘!");}
+            else{belly++;setBelly();sfx.munch();bubble(mx,my-50,tgt.baby?"냠! 아기 악어다~":tgt.gold?"냠! 황금 토끼다~":STAGES[st].dino?"크아앙! 토끼 냠!":"냠! 토끼 맛있다~");if(Math.random()<.4)say("앗! 악어가 토끼를 먹었어! 티니핑, 도와줘!");}
           }
         }else{C.classList.remove("open");C.querySelector(".fire").hidden=true;}
       }else{C.classList.remove("open");C.querySelector(".fire").hidden=true;}
