@@ -1106,6 +1106,49 @@ h1{color:#fff;font-size:clamp(28px,7vw,56px);text-align:center;margin:0;text-sha
 .ani-b.reading{border-color:#ffd34d;transform:scale(1.07)}.ani-b.ok{border-color:#2ea05a;background:#e8ffe8}.ani-b.no{opacity:.45;animation:shake .12s linear 3}
 .ani-cnt{font-size:22px;color:#5a8a3a}
 .pick.frogcard{background:linear-gradient(135deg,#c8f5b0,#8fd8ff)}
+/* origami craft studio */
+.fr-ori .ori-pick{max-height:100%;overflow-y:auto;padding-bottom:50px}
+.ori-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(96vw,540px)}
+.ori-grid3 .fr-pad{padding:8px 2px;font-size:clamp(13px,3.6vw,17px);line-height:1.15}
+.ori-grid3 .fr-pad span{font-size:clamp(28px,8vw,40px)}
+.ori-fin{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.deco-bar{display:flex;gap:6px;align-items:stretch;width:min(96vw,540px)}
+.deco-t{flex:none;width:68px;background:#fff;border:4px solid #ff8ac0;border-radius:18px;font:inherit;font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;color:#a0306a;box-shadow:0 4px 0 #e06aa0;cursor:pointer}
+.deco-t b{font-size:13px;font-weight:normal}
+.deco-t.cut{animation:cutHint 1.4s ease-in-out infinite}
+@keyframes cutHint{50%{transform:rotate(-8deg) scale(1.06)}}
+.deco-t.done{border-color:#4fbf5a;color:#2f7a3a;box-shadow:0 4px 0 #2f8a3a}
+.deco-tray{flex:1;display:flex;gap:6px;overflow-x:auto;background:rgba(255,255,255,.75);border-radius:18px;padding:5px;border:3px dashed #d0b0e0;align-items:center}
+.tray-p{flex:none;width:56px;height:56px;border-radius:14px;background:#fff;border:3px solid #eee;font:inherit;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;position:relative;cursor:pointer}
+.tray-p svg{width:40px;height:40px}.tray-p b{font-size:11px;font-weight:normal}
+.tray-p.sel{border-color:#ffd23f;transform:scale(1.08);box-shadow:0 0 0 4px #fff3a0}
+.tray-p.gluing::after{content:"🧴";position:absolute;top:-26px;left:14px;font-size:28px;animation:glueSq .25s ease-in-out 4 alternate}
+@keyframes glueSq{to{transform:translate(6px,6px) rotate(25deg) scaleY(.85)}}
+.ori-paper.glue-ready{box-shadow:0 0 0 5px #ffe066,0 8px 20px rgba(120,60,160,.2)}
+.ori-paper svg{touch-action:none}
+.dp{cursor:grab}
+.stick{transform-box:fill-box;transform-origin:center;animation:stickIn .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stickIn{from{transform:scale(1.7);opacity:.4}}
+.glit-g{animation:twk 1s ease-in-out infinite alternate}@keyframes twk{to{opacity:.5}}
+.cut-ov{position:absolute;inset:0;z-index:40;background:rgba(90,40,120,.45);display:flex;align-items:center;justify-content:center;padding:10px}
+.cut-box{background:#fff8fc;border-radius:26px;padding:12px;width:min(96vw,480px);display:flex;flex-direction:column;align-items:center;gap:10px;max-height:94%;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cut-t{font-size:clamp(19px,5.6vw,25px);color:#a0306a;text-align:center}
+.cut-colors{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cc{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #ccc;cursor:pointer}.cc.on{box-shadow:0 0 0 4px #ff2d6a;transform:scale(1.15)}
+.cut-shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.cs{background:#fff;border:3px solid #f0d0e8;border-radius:16px;font:inherit;font-size:14px;padding:4px;display:flex;flex-direction:column;align-items:center;cursor:pointer}.cs svg{width:100%;max-width:64px}
+.cut-svg{width:min(84vw,340px);touch-action:none;background:repeating-linear-gradient(45deg,#e8f6ff 0 10px,#d8eeff 10px 20px);border-radius:18px}
+.cut-paper{transform-box:fill-box;transform-origin:center}.cut-paper.fall{animation:cutFall 1s ease-in forwards}
+@keyframes cutFall{to{transform:translate(30px,170px) rotate(40deg);opacity:0}}
+.cut-shape.pop{transform-box:fill-box;transform-origin:center;animation:stickIn .6s cubic-bezier(.3,1.6,.5,1)}
+.cut-dots circle.next{fill:#ffe066;r:4}
+.ori-dance{animation:oriDance .6s ease-in-out infinite alternate!important}
+@keyframes oriDance{from{transform:rotate(-5deg)}to{transform:rotate(5deg) scale(1.05)}}
+.gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.gal-grid button{background:#fff;border:3px solid #f0d0e8;border-radius:14px;padding:4px;font:inherit;font-size:12px;cursor:pointer}.gal-grid svg{width:100%}
+.gal-grid button.wig{animation:oriDance .3s ease-in-out 4 alternate}
+.dia-svg{width:min(66vw,280px)}
+.pick.craftcard{background:linear-gradient(135deg,#ffd0e2,#d8c8ff)}
 </style>
 </head>
 <body>
@@ -1123,6 +1166,7 @@ h1{color:#fff;font-size:clamp(28px,7vw,56px);text-align:center;margin:0;text-sha
 <div id="menu" class="screen" style="background:linear-gradient(#ffe0ef,#d9c4ff)">
   <h1 style="color:#7a3fa0;text-shadow:0 4px 0 #fff">무슨 놀이 할까?</h1>
   <div class="grid4">
+    <button class="pick wide feature craftcard" id="goCraft"><span class="pp"><span style="font-size:clamp(40px,10vw,64px);line-height:1">✂️💖💎🌙🌟🐰👗👠</span></span>✂️ 종이접기 공작소 (티니핑 · 쥬쥬 · 토끼 · 드레스 · 구두 + 가위 · 풀 꾸미기)</button>
     <button class="pick wide feature frogcard" id="goFrog"><span class="pp"><span style="font-size:clamp(40px,10vw,64px);line-height:1">🐸✊✌️🖐📄🪷</span></span>🐸 개구리 친구들 (가위바위보 · 종이접기 · 연잎 점프 · 동물)</button>
     <button class="pick wide feature soiroad" id="goSoiRoad"><span class="pp"><span style="font-size:clamp(40px,10vw,64px);line-height:1">👸🏠🏫🎡🌈</span></span>👸 소이 공주 퍼레이드 가는 길 (점프 수수께끼)</button>
     <button class="pick wide feature soiroad" id="goSoiQuiz"><span class="pp"><span style="font-size:clamp(40px,10vw,64px);line-height:1">🧩🔢💡💖</span></span>🧩 수수께끼 계속! (영어 숫자 · 상식 · 마음씨)</button>
@@ -5266,14 +5310,80 @@ const FR_ORI=(()=>{
     return {n:"하트",e:"💖",steps:[s1,s2,s3],heart:1,face:"",done:"뒤집으면... 짜잔! 하트 완성! 엄마 아빠한테 사랑해요 하고 선물해요!"};})();
   return [frog,dog,boat,heart];
 })();
+// ---------------- 2b. origami craft studio: more models, scissors & glue ----------------
+const ORI_FOLD='stroke="rgba(0,0,0,.22)" stroke-width="1.5" stroke-linejoin="round"';
+const ORI_HP=(x,y,s,f,ex="")=>`<path d="M${x} ${y+s}C${x-s*1.7} ${y-s*.1} ${x-s*1.1} ${y-s*1.4} ${x} ${y-s*.45}C${x+s*1.1} ${y-s*1.4} ${x+s*1.7} ${y-s*.1} ${x} ${y+s}Z" fill="${f}" ${ex}/>`;
+const ORI_EYES=(y=120,c="#2b1f3a")=>`<ellipse cx="72" cy="${y}" rx="11" ry="14" fill="${c}"/><ellipse cx="128" cy="${y}" rx="11" ry="14" fill="${c}"/><circle cx="76" cy="${y-5}" r="4.5" fill="#fff"/><circle cx="132" cy="${y-5}" r="4.5" fill="#fff"/><circle cx="69" cy="${y+5}" r="2" fill="#fff"/><circle cx="125" cy="${y+5}" r="2" fill="#fff"/>`;
+const ORI_CHEEK=`<circle cx="54" cy="142" r="9" fill="#ff8ab0" opacity=".6"/><circle cx="146" cy="142" r="9" fill="#ff8ab0" opacity=".6"/>`;
+const ORI_SMILE=(c="#7a2a4a")=>`<path d="M88 150q12 12 24 0" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const ORI_STAR=(x,y,s,f)=>`<path d="M${x} ${y-s}L${x+s*.28} ${y-s*.28}L${x+s} ${y}L${x+s*.28} ${y+s*.28}L${x} ${y+s}L${x-s*.28} ${y+s*.28}L${x-s} ${y}L${x-s*.28} ${y-s*.28}Z" fill="${f}"/>`;
+const oriFace=(F,D)=>`<polygon points="30,85 170,85 186,125 100,186 14,125" fill="${F}" ${ORI_FOLD}/><polygon points="30,85 100,85 100,186 14,125" fill="${D}" opacity=".28"/><polyline points="14,125 100,150 186,125" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="1.5"/>`;
+const DIANA_ART=`<polygon points="14,125 30,85 10,70 0,118" fill="#9a7cff" ${ORI_FOLD}/><polygon points="186,125 170,85 190,70 200,118" fill="#9a7cff" ${ORI_FOLD}/>${oriFace("#ded2ff","#9a7cff")}<polygon points="30,85 170,85 160,102 128,92 100,104 72,92 40,102" fill="#b49bff" ${ORI_FOLD}/><polygon points="58,86 68,56 84,74 100,40 116,74 132,56 142,86" fill="#ffd54d" stroke="#c49000" stroke-width="2" stroke-linejoin="round"/><polygon points="100,52 111,66 100,82 89,66" fill="#8fe8ff" stroke="#2aa0cc" stroke-width="2"/><circle cx="68" cy="58" r="4" fill="#ff8ac0"/><circle cx="132" cy="58" r="4" fill="#ff8ac0"/>${ORI_EYES(122,"#4a2a8a")}${ORI_CHEEK}${ORI_SMILE("#5a2a8a")}${ORI_STAR(30,40,9,"#fff6a0")}${ORI_STAR(172,36,7,"#fff6a0")}`;
+const DRESS_ART=`<circle cx="60" cy="48" r="15" fill="#e4d8ff" ${ORI_FOLD}/><circle cx="140" cy="48" r="15" fill="#e4d8ff" ${ORI_FOLD}/><polygon points="72,36 128,36 134,92 66,92" fill="#c9b6ff" ${ORI_FOLD}/><polygon points="72,36 100,62 128,36" fill="#fff" ${ORI_FOLD}/><polygon points="66,92 134,92 184,182 16,182" fill="#c9b6ff" ${ORI_FOLD}/><polygon points="66,92 100,92 100,182 16,182" fill="#9a7cff" opacity=".25"/><path d="M82 92L54 182M118 92L146 182" stroke="rgba(0,0,0,.14)" stroke-width="2"/><path d="M16 182q14 -12 28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="#fff" stroke-width="4"/><rect x="62" y="86" width="76" height="12" rx="6" fill="#ff8ac0"/><polygon points="100,92 84,82 84,102" fill="#ff5c9a"/><polygon points="100,92 116,82 116,102" fill="#ff5c9a"/><polygon points="100,66 107,74 100,84 93,74" fill="#8fe8ff" stroke="#2aa0cc" stroke-width="1.5"/>`;
+const SHOE_ART=`<path d="M22 140Q20 108 52 108L104 116Q134 74 174 104L178 140Z" fill="#c9b6ff" ${ORI_FOLD}/><path d="M22 140Q20 108 52 108L80 112L70 140Z" fill="#9a7cff" opacity=".3"/><polygon points="148,140 174,140 168,184 158,184" fill="#9a7cff" ${ORI_FOLD}/><rect x="20" y="138" width="160" height="9" rx="4" fill="#6a4ac0"/><path d="M80 114Q98 92 116 108" stroke="#6a4ac0" stroke-width="6" fill="none" stroke-linecap="round"/><polygon points="48,112 36,102 36,124" fill="#ff5c9a"/><polygon points="48,112 60,102 60,124" fill="#ff5c9a"/><circle cx="48" cy="113" r="5" fill="#ffd54d"/><polygon points="98,98 104,104 98,112 92,104" fill="#8fe8ff" stroke="#2aa0cc" stroke-width="1.5"/>`;
+function oriFaceSteps(F,B,s){const aL=[60,100,43,133],fL=[[10,100],[60,100],[43,133]],aR=[140,100,157,133],fR=[[190,100],[157,133],[140,100]];
+  return [{base:[[[[10,100],[190,100],[100,190]],F]],flap:[[10,100],[100,10],[190,100]],axis:[10,100,190,100],fc:F,bc:B,say:s[0]},
+    {base:[[[[60,100],[190,100],[100,190],[43,133]],B]],flap:fL,axis:aL,fc:B,bc:F,say:s[1]},
+    {base:[[[[60,100],[140,100],[157,133],[100,190],[43,133]],B],[frRefl(fL,aL),F]],flap:fR,axis:aR,fc:B,bc:F,say:s[2]},
+    {base:[[[[60,100],[140,100],[157,133],[122,168],[78,168],[43,133]],B],[frRefl(fL,aL),F],[frRefl(fR,aR),F]],flap:[[78,168],[100,190],[122,168]],axis:[78,168,122,168],fc:B,bc:F,say:s[3]}];}
+function oriRectSteps(F,B,s){const aL=[100,100,40,160],fL=[[40,100],[100,100],[40,160]],aR=[100,100,160,160],fR=[[160,100],[160,160],[100,100]];
+  return [{base:[[[[40,100],[160,100],[160,180],[40,180]],F]],flap:[[40,20],[160,20],[160,100],[40,100]],axis:[40,100,160,100],fc:F,bc:B,say:s[0]},
+    {base:[[[[100,100],[160,100],[160,180],[40,180],[40,160]],B]],flap:fL,axis:aL,fc:B,bc:F,say:s[1]},
+    {base:[[[[100,100],[160,160],[160,180],[40,180],[40,160]],B],[frRefl(fL,aL),F]],flap:fR,axis:aR,fc:B,bc:F,say:s[2]},
+    {base:[[[[40,160],[160,160],[100,100]],F],[frRefl(fL,aL),F],[frRefl(fR,aR),F]],flap:[[40,160],[160,160],[160,180],[40,180]],axis:[40,160,160,160],fc:B,bc:F,say:s[3]}];}
+const ORI_NEW=[
+  {id:"hachu",n:"하츄핑",e:"💖",F:"#ff9ec4",B:"#ffd0e2",kind:"face",says:["분홍 종이를 반으로 접어 세모를 만들어요! 위쪽 뾰족한 곳을 눌러요!","왼쪽 뾰족한 곳을 접어요. 하츄핑 하트 더듬이가 될 거예요!","오른쪽도 접어서 더듬이 하나 더!","아래 뾰족한 곳을 위로 접어요. 하츄핑 입이 돼요!"],
+    art:`<path d="M72 88Q60 60 52 34M128 88Q140 60 148 34" stroke="#ff5c9a" stroke-width="5" fill="none" stroke-linecap="round"/>${ORI_HP(52,30,12,"#ff3d7f",'stroke="#fff" stroke-width="2"')}${ORI_HP(148,30,12,"#ff3d7f",'stroke="#fff" stroke-width="2"')}${oriFace("#ffb6d3","#ff6fa8")}<polygon points="30,85 170,85 162,104 130,92 100,106 70,92 38,104" fill="#ff7fb5" ${ORI_FOLD}/>${ORI_HP(100,98,9,"#ff3d7f")}${ORI_EYES(124,"#7a1a4a")}${ORI_CHEEK}${ORI_SMILE()}`,
+    done:"하츄! 하츄핑 완성! 사랑의 하트 더듬이가 반짝반짝! 이제 가위랑 풀로 꾸며 볼까요?"},
+  {id:"diana",n:"다이아나핑",e:"💎",F:"#c8b4ff",B:"#e8dfff",kind:"face",says:["보라 종이를 반으로 접어 세모를 만들어요!","왼쪽 뾰족한 곳을 접어요. 다이아나핑 머리카락이 될 거예요!","오른쪽도 접어요!","아래 뾰족한 곳을 위로 접어요. 이제 다이아 왕관을 씌워 줄게요!"],
+    art:DIANA_ART,done:"반짝반짝! 다이아나핑 완성! 다이아몬드 왕관이 예뻐요! 가위랑 풀로 더 반짝이게 꾸며요!"},
+  {id:"eclipse",n:"이클립스핑",e:"🌙",F:"#5a4ab0",B:"#8d7fe0",kind:"face",says:["밤하늘 색 종이를 반으로 접어 세모를 만들어요!","왼쪽 뾰족한 곳을 접어요. 이클립스핑 날개가 될 거예요!","오른쪽도 접어요!","아래 뾰족한 곳을 위로 접어요. 이제 달님을 달아 줄게요!"],
+    art:`<polygon points="14,125 30,85 0,60 2,110" fill="#2e2470" ${ORI_FOLD}/><polygon points="186,125 170,85 200,60 198,110" fill="#2e2470" ${ORI_FOLD}/>${oriFace("#6a5ac8","#2e2470")}<polygon points="30,85 170,85 160,104 130,94 100,108 70,94 40,104" fill="#3e3290" ${ORI_FOLD}/><path d="M100 18a30 30 0 1 0 30 44a24 24 0 1 1 -30 -44z" fill="#ffe066" stroke="#c4a000" stroke-width="2"/>${ORI_STAR(48,44,8,"#fff6a0")}${ORI_STAR(156,48,10,"#fff6a0")}${ORI_STAR(178,22,6,"#fff")}${ORI_EYES(124,"#ffd84d")}<circle cx="72" cy="124" r="6" fill="#2a1a5a"/><circle cx="128" cy="124" r="6" fill="#2a1a5a"/>${ORI_CHEEK}${ORI_SMILE("#fff")}`,
+    done:"쉿, 밤이 왔어요! 이클립스핑 완성! 달님이 반짝! 가위랑 풀로 별을 붙여 볼까요?"},
+  {id:"jouju",n:"시크릿 쥬쥬",e:"🌟",F:"#ffb3d9",B:"#ffe3f1",kind:"face",says:["분홍 종이를 반으로 접어 세모를 만들어요! 위쪽 뾰족한 곳을 눌러요!","왼쪽 뾰족한 곳을 접어요. 쥬쥬의 긴 머리카락이 될 거예요!","오른쪽도 접어서 머리카락 하나 더!","아래 뾰족한 곳을 위로 접어요. 이제 별 왕관을 씌워 줄게요!"],
+    art:`<path d="M30 85Q-6 120 10 196L44 196Q20 150 40 110Z" fill="#c86ad8" ${ORI_FOLD}/><path d="M170 85Q206 120 190 196L156 196Q180 150 160 110Z" fill="#c86ad8" ${ORI_FOLD}/>${oriFace("#ffe6d6","#f0b8a0")}<path d="M28 88Q100 40 172 88L164 112Q140 92 112 100Q100 86 88 100Q60 92 36 112Z" fill="#d97ae8" ${ORI_FOLD}/><polygon points="66,72 74,48 88,62 100,36 112,62 126,48 134,72" fill="#ffd54d" stroke="#c49000" stroke-width="2" stroke-linejoin="round"/>${ORI_STAR(100,58,9,"#ff5cb0")}${ORI_STAR(160,96,10,"#ffe066")}<circle cx="160" cy="96" r="3" fill="#fff"/>${ORI_EYES(126,"#7a2a9a")}<path d="M60 112l-8 -6M140 112l8 -6" stroke="#5a2a6a" stroke-width="3" stroke-linecap="round"/>${ORI_CHEEK}${ORI_SMILE("#c03a7a")}${ORI_STAR(26,40,7,"#fff6a0")}${ORI_STAR(178,30,6,"#fff6a0")}`,
+    done:"반짝반짝 별빛 마법! 시크릿 쥬쥬 완성! 긴 머리랑 별 왕관이 예뻐요! 가위랑 풀로 더 꾸며 볼까요?"},
+  {id:"bunny",n:"토끼",e:"🐰",F:"#ffffff",B:"#ffe0ea",kind:"face",says:["하얀 종이를 반으로 접어 세모를 만들어요!","왼쪽 뾰족한 곳을 접어요. 토끼 귀가 될 거예요!","오른쪽도 접어서 귀 하나 더!","아래 뾰족한 곳을 위로 접어요. 토끼 입이 돼요!"],
+    art:`<polygon points="64,92 44,6 90,84" fill="#fff" ${ORI_FOLD}/><polygon points="66,82 52,28 80,80" fill="#ffc2d6"/><polygon points="136,92 156,6 110,84" fill="#fff" ${ORI_FOLD}/><polygon points="134,82 148,28 120,80" fill="#ffc2d6"/>${oriFace("#ffffff","#d8d0e8")}${ORI_EYES(120)}<path d="M92 138l8 8l8-8z" fill="#ff7aa2"/><path d="M100 146v8M100 154q-8 7-14 1M100 154q8 7 14 1" stroke="#7a4a5a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 146h-30M62 154l-28 7M138 146h30M138 154l28 7" stroke="#bbb" stroke-width="2.5" stroke-linecap="round"/>${ORI_CHEEK}`,
+    done:"깡총깡총! 토끼 완성! 귀가 쫑긋! 가위랑 풀로 예쁘게 꾸며 줘요!"},
+  {id:"dress",n:"다이아나핑 드레스",e:"👗",F:"#c9b6ff",B:"#e8dfff",kind:"rect",says:["보라 종이를 위에서 아래로 반 접어요!","왼쪽 위 모서리를 가운데로 접어요. 드레스 어깨가 돼요!","오른쪽 위 모서리도 접어요!","아래를 접어 올려요. 이제 펼치면 드레스!"],
+    art:DRESS_ART,done:"짜잔! 다이아나핑 드레스 완성! 가위로 하트랑 별을 오려서 풀로 붙여 꾸며요!"},
+  {id:"shoe",n:"다이아나핑 구두",e:"👠",F:"#c9b6ff",B:"#e8dfff",kind:"rect",says:["보라 종이를 반 접어요!","왼쪽 위 모서리를 접어요. 구두 앞코가 돼요!","오른쪽 위 모서리도 접어요. 뾰족 굽이 돼요!","아래를 접어 올리면... 구두!"],
+    art:SHOE_ART,done:"또각또각! 다이아나핑 구두 완성! 리본이랑 보석을 붙여 꾸며요!"},
+  {id:"crown",n:"공주 왕관",e:"👑",F:"#ffd54d",B:"#fff0a8",kind:"rect",says:["노란 종이를 반 접어요!","왼쪽 위 모서리를 가운데로 접어요!","오른쪽 위 모서리도 접어요!","아래 띠를 접어 올리면 왕관!"],
+    art:`<polygon points="26,154 26,74 62,112 100,52 138,112 174,74 174,154" fill="#ffd54d" ${ORI_FOLD}/><polygon points="26,154 26,74 62,112 100,52 100,154" fill="#e0a800" opacity=".25"/><rect x="22" y="148" width="156" height="22" rx="6" fill="#ffc21a" ${ORI_FOLD}/><circle cx="26" cy="72" r="8" fill="#ff5c9a"/><circle cx="100" cy="48" r="9" fill="#8fe8ff"/><circle cx="174" cy="72" r="8" fill="#ff5c9a"/><polygon points="100,104 112,118 100,134 88,118" fill="#ff3b6a"/><circle cx="56" cy="159" r="5" fill="#fff"/><circle cx="100" cy="159" r="5" fill="#fff"/><circle cx="144" cy="159" r="5" fill="#fff"/>`,
+    done:"공주 왕관 완성! 소이 공주님 머리에 쏙! 보석을 더 붙여 볼까요?"}];
+ORI_NEW.forEach(m=>m.steps=m.kind==="face"?oriFaceSteps(m.F,m.B,m.says):oriRectSteps(m.F,m.B,m.says));
+FR_ORI.forEach((m,i)=>m.id=m.id||["frog","dog","boat","heart"][i]);
+const ORI_ALL=[...ORI_NEW,...FR_ORI];
+const ORI_CUT=[["하트","M50 88C10 60 5 30 25 18C38 10 48 18 50 30C52 18 62 10 75 18C95 30 90 60 50 88Z"],["별","M50 8L61 38L93 38L67 57L77 88L50 69L23 88L33 57L7 38L39 38Z"],["리본","M50 50L14 22Q6 50 14 78L50 50L86 22Q94 50 86 78Z"],["꽃","M50 22Q62 2 72 24Q96 24 82 46Q98 64 74 68Q70 94 50 78Q30 94 26 68Q2 64 18 46Q4 24 28 24Q38 2 50 22Z"],
+  ["다이아","M30 22L70 22L90 42L50 90L10 42Z"],["달","M62 10A40 40 0 1 0 92 72A32 32 0 1 1 62 10Z"],["왕관","M10 80L10 30L30 50L50 16L70 50L90 30L90 80Z"],["동그라미","M50 12A38 38 0 1 1 49.9 12Z"]];
+const ORI_COL=[["#ff5c9a","분홍"],["#ffd23f","노랑"],["#5cc8ff","하늘"],["#9b7bff","보라"],["#4fd17a","초록"],["#ff8a3d","주황"],["#ff3b3b","빨강"],["#ffffff","하양"]];
+function oriGal(){try{return JSON.parse(localStorage.getItem("soiOriGallery")||"[]");}catch(e){return [];}}
+function oriGalSave(it){try{const g=oriGal();g.unshift(it);localStorage.setItem("soiOriGallery",JSON.stringify(g.slice(0,12)));}catch(e){}}
+function oriDia(){try{return JSON.parse(localStorage.getItem("soiOriDiana")||"{}");}catch(e){return {};}}
+function oriSnip(){tone(2200,.03,"square",.05);tone(1400,.04,"square",.05,.04);}
 function frOrigami(){
-  mode="frog";clearGame();show(null);field.className="frog";hud("📄 종이접기");
-  const w=el(`<div class="fr-w fr-ori"><div class="ori-pick"><div class="ori-t">무엇을 접을까요?</div><div class="ori-grid">${FR_ORI.map((m,i)=>`<button class="fr-pad" data-i="${i}"><span>${m.e}</span>${m.n}</button>`).join("")}</div></div></div>`);field.appendChild(w);frBack(w);
-  speakAs("frog","종이접기 하자! 종이 개구리, 리온이 얼굴, 종이배, 하트! 무엇을 접을까요?","😄");
-  w.querySelectorAll(".ori-pick .fr-pad").forEach(b=>b.onclick=()=>{audio();sfx.ding();fold(FR_ORI[+b.dataset.i]);});
+  mode="frog";clearGame();show(null);field.className="frog";hud("✂️ 종이접기 공작소");
+  const gal=oriGal();
+  const w=el(`<div class="fr-w fr-ori"><div class="ori-pick"><div class="ori-t">무엇을 접을까요?</div><div class="ori-grid3">${ORI_ALL.map((m,i)=>`<button class="fr-pad ori-m" data-i="${i}"><span>${m.e}</span>${m.n}</button>`).join("")}</div>
+    <div class="ori-fin">${gal.length?`<button class="pick ori-galb">🖼 내 작품 전시회 (${gal.length})</button>`:""}<button class="pick ori-diab">💎 다이아나핑 옷 입히기</button></div></div></div>`);field.appendChild(w);frBack(w);
+  speakAs("frog","종이접기 공작소에 온 걸 환영해요! 하츄핑, 다이아나핑, 이클립스핑, 시크릿 쥬쥬, 토끼, 다이아나핑 드레스랑 구두도 접을 수 있어요! 다 접으면 가위로 오리고 풀로 붙여서 꾸며요!","😄");
+  w.querySelectorAll(".ori-m").forEach(b=>b.onclick=()=>{audio();sfx.ding();fold(ORI_ALL[+b.dataset.i]);});
+  const gb0=w.querySelector(".ori-galb");if(gb0)gb0.onclick=()=>showGallery();
+  w.querySelector(".ori-diab").onclick=()=>showDiana();
+  function overlay(inner){const ov=el(`<div class="cut-ov"><div class="cut-box">${inner}</div></div>`);w.appendChild(ov);return ov;}
+  function showGallery(){const g=oriGal();const ov=overlay(`<div class="cut-t">🖼 소이의 작품 전시회</div><div class="gal-grid">${g.map((it,i)=>`<button data-i="${i}"><svg viewBox="0 0 200 200">${it.svg}</svg>${it.e} ${it.n}</button>`).join("")}</div><button class="pick cut-x">닫기</button>`);
+    speakAs("frog",`우와! 소이가 만든 작품이 ${g.length}개나 있어요! 모두 멋져요!`,"🤩");
+    ov.querySelectorAll(".gal-grid button").forEach(b=>b.onclick=()=>{const it=g[+b.dataset.i];b.classList.remove("wig");void b.offsetWidth;b.classList.add("wig");sfx.pop();speakAs("frog",`소이가 만든 ${it.n}! 정말 예뻐요!`,"😍");});
+    ov.querySelector(".cut-x").onclick=()=>ov.remove();}
+  function showDiana(){const d=oriDia();const shoe=d.shoe||SHOE_ART;
+    const ov=overlay(`<div class="cut-t">💎 다이아나핑 옷 입기!</div><svg class="dia-svg ori-dance" viewBox="0 0 200 340"><g transform="translate(0 92)">${d.dress||DRESS_ART}</g><g transform="translate(45 28) scale(.55)">${DIANA_ART}</g><g transform="translate(22 262) scale(.38)">${shoe}</g><g transform="translate(178 262) scale(-.38 .38)">${shoe}</g></svg><div class="ori-say">${d.dress||d.shoe?"소이가 만든 옷이에요!":"드레스랑 구두를 접어서 꾸미면 여기서 입혀 줄 수 있어요!"}</div><button class="pick cut-x">닫기</button>`);
+    confetti();sfx.yay();speakAs("frog",d.dress||d.shoe?"다이아나핑이 소이가 만든 드레스랑 구두를 입었어요! 진짜 공주님 같아요! 고마워 소이야!":"다이아나핑 드레스랑 구두를 접어서 꾸며 봐요! 그러면 다이아나핑이 입을 수 있어요!","🤩");
+    ov.querySelector(".cut-x").onclick=()=>ov.remove();}
   function fold(M){w.querySelector(".ori-pick").remove();
-    const st=el(`<div class="ori-stage"><div class="ori-step"></div><div class="ori-paper"><svg viewBox="0 0 200 200"><g class="g-base"></g><polygon class="g-flap"/><g class="g-face"></g></svg><div class="ori-hand">👆</div></div><div class="ori-say"></div><button class="pick ori-again" hidden>📄 다른 거 접기</button></div>`);w.appendChild(st);
-    const svg=st.querySelector("svg"),gb=st.querySelector(".g-base"),gf=st.querySelector(".g-flap"),face=st.querySelector(".g-face"),hand=st.querySelector(".ori-hand"),sayEl=st.querySelector(".ori-say");
+    const st=el(`<div class="ori-stage"><div class="ori-step"></div><div class="ori-paper"><svg viewBox="0 0 200 200"><g class="g-base"></g><polygon class="g-flap"/><g class="g-face"></g></svg><div class="ori-hand">👆</div></div><div class="ori-say"></div></div>`);w.appendChild(st);
+    const svg=st.querySelector("svg"),gb=st.querySelector(".g-base"),gf=st.querySelector(".g-flap"),face=st.querySelector(".g-face"),hand=st.querySelector(".ori-hand"),sayEl=st.querySelector(".ori-say"),paper=st.querySelector(".ori-paper");
     const pts=a=>a.map(p=>p.join(",")).join(" ");let si=0,anim=false;
     function drawStep(){const S=M.steps[si];gb.innerHTML=S.base.map(([p,c])=>`<polygon points="${pts(p)}" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5" stroke-linejoin="round"/>`).join("");
       gf.setAttribute("points",pts(S.flap));gf.setAttribute("fill",S.fc);gf.setAttribute("stroke","rgba(0,0,0,.3)");gf.setAttribute("stroke-width","1.5");gf.classList.add("glow");
@@ -5284,15 +5394,76 @@ function frOrigami(){
       tone(300,.3,"sine",.06,0,700);
       (function an(now){if(!st.isConnected)return;const k=Math.min(1,(now-t0)/dur);const e=(1-Math.cos(Math.PI*k))/2;gf.setAttribute("points",pts(S.flap.map((p,i)=>[p[0]+(R[i][0]-p[0])*e,p[1]+(R[i][1]-p[1])*e])));if(e>.5)gf.setAttribute("fill",S.bc);
         if(k<1)requestAnimationFrame(an);else{sfx.pop();si++;anim=false;if(si<M.steps.length)drawStep();else finish(R,S);}})(t0);}
-    function finish(R,S){gb.insertAdjacentHTML("beforeend",`<polygon points="${pts(R)}" fill="${S.bc}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`);gf.setAttribute("points","");gb.querySelectorAll("line").forEach(l=>l.remove());
+    function finish(R,S){paper.onclick=null;gf.remove();gb.querySelectorAll("line").forEach(l=>l.remove());gb.insertAdjacentHTML("beforeend",`<polygon points="${pts(R)}" fill="${S.bc}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`);
       st.querySelector(".ori-step").textContent=`${M.e} ${M.n} 완성!`;
-      if(M.boat){gb.innerHTML=`<path d="M20 120L180 120L150 165L50 165Z" fill="#5cb8f0" stroke="#2a7ab0" stroke-width="3"/><path d="M100 120L100 30L150 110Z" fill="#c8ecff" stroke="#2a7ab0" stroke-width="3"/><path d="M100 30l-30 20l30 10" fill="#ff6b9a"/><path d="M0 172q25 -10 50 0t50 0t50 0t50 0V200H0Z" fill="#8fd8ff"/>`;svg.classList.add("ori-float");}
-      if(M.heart){gb.innerHTML=`<path d="M100 175C30 125 15 85 40 55C62 30 92 40 100 62C108 40 138 30 160 55C185 85 170 125 100 175Z" fill="#ff6b9a" stroke="#d0386a" stroke-width="4"/><path d="M60 70q10 -14 24 -10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>`;svg.classList.add("ori-beat");}
-      face.innerHTML=M.face;svg.classList.add("ori-done");confetti();sfx.yay();sayEl.textContent=M.done;speakAs("frog",M.done,"🎉");
-      if(M.jump){svg.onclick=()=>{svg.classList.remove("ori-jump");void svg.getBoundingClientRect();svg.classList.add("ori-jump");tone(400,.15,"sine",.12,0,1100);bubble(innerWidth/2,innerHeight/2-120,["폴짝!","개굴!","하늘까지!"][Math.floor(Math.random()*3)]);};}
-      const ag=st.querySelector(".ori-again");ag.hidden=false;ag.onclick=()=>frOrigami();}
-    st.querySelector(".ori-paper").onclick=()=>{audio();doFold();};drawStep();}
+      if(M.art)gb.innerHTML=M.art;
+      if(M.boat)gb.innerHTML=`<path d="M20 120L180 120L150 165L50 165Z" fill="#5cb8f0" stroke="#2a7ab0" stroke-width="3"/><path d="M100 120L100 30L150 110Z" fill="#c8ecff" stroke="#2a7ab0" stroke-width="3"/><path d="M100 30l-30 20l30 10" fill="#ff6b9a"/><path d="M0 172q25 -10 50 0t50 0t50 0t50 0V200H0Z" fill="#8fd8ff"/>`;
+      if(M.heart)gb.innerHTML=`<path d="M100 175C30 125 15 85 40 55C62 30 92 40 100 62C108 40 138 30 160 55C185 85 170 125 100 175Z" fill="#ff6b9a" stroke="#d0386a" stroke-width="4"/><path d="M60 70q10 -14 24 -10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>`;
+      face.innerHTML=M.face||"";svg.classList.add("ori-done");confetti();sfx.yay();sayEl.textContent=M.done;
+      speakAs(M.id==="hachu"?"hachu":"frog",M.done,"🎉").then(()=>{if(st.isConnected&&!decoOn)speakAs("frog","가위를 누르면 종이를 오릴 수 있어요!","✂️");});
+      deco();}
+    // ---------- decorate: scissors + glue ----------
+    let decoOn=false;
+    function deco(){decoOn=false;let sel=null,cuts=0,sticks=0,finished=false,ci=0,drag=null;
+      const NS="http://www.w3.org/2000/svg";const dg=document.createElementNS(NS,"g");dg.setAttribute("class","g-deco");svg.appendChild(dg);
+      const bar=el(`<div class="deco-bar"><button class="deco-t cut">✂️<b>오리기</b></button><div class="deco-tray"><button class="tray-p glit">✨<b>반짝이</b></button></div><button class="deco-t done">🎉<b>다 했어요</b></button></div>`);paper.after(bar);
+      const tray=bar.querySelector(".deco-tray");
+      const toSvg=e=>{const r=svg.getBoundingClientRect();return [(e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*200];};
+      function selectP(b){decoOn=true;tray.querySelectorAll(".tray-p").forEach(z=>z.classList.remove("sel","gluing"));sel=b;b.classList.add("sel");paper.classList.add("glue-ready");
+        if(b.classList.contains("glit")){speakAs("frog","반짝이 풀! 반짝이고 싶은 곳을 톡톡 눌러요!","✨");return;}
+        b.classList.add("gluing");[0,.18,.36].forEach(t=>tone(520+Math.random()*80,.12,"sine",.05,t,300));
+        speakAs("frog","쓱쓱 풀칠! 붙이고 싶은 곳을 톡 눌러요!","🧴");}
+      tray.querySelector(".glit").onclick=e=>selectP(e.currentTarget);
+      function addTray(i,col){const b=el(`<button class="tray-p" data-i="${i}" data-c="${col}"><svg viewBox="0 0 100 100"><path d="${ORI_CUT[i][1]}" fill="${col}" stroke="rgba(0,0,0,.35)" stroke-width="3"/></svg></button>`);tray.appendChild(b);b.onclick=()=>selectP(b);b.scrollIntoView({inline:"end",block:"nearest"});return b;}
+      function setT(g){g.setAttribute("transform",`translate(${g.dataset.x} ${g.dataset.y}) rotate(${g.dataset.r}) scale(${g.dataset.s})`);}
+      svg.addEventListener("pointerdown",e=>{if(finished)return;const t=e.target.closest&&e.target.closest(".dp");const [x,y]=toSvg(e);
+        if(t){e.preventDefault();drag={g:t,sx:x,sy:y,ox:+t.dataset.x,oy:+t.dataset.y,moved:0};svg.setPointerCapture(e.pointerId);return;}
+        if(!sel){bubble(e.clientX,e.clientY-30,"✂️ 먼저 오려요!");speakAs("frog","먼저 가위로 종이를 오려요! 아래 가위를 눌러 봐요!","✂️");return;}
+        if(sel.classList.contains("glit")){const cols=["#ffe066","#fff","#ff9ad0","#9ee8ff"];let s="";for(let i=0;i<7;i++){const a=Math.random()*6.28,r=4+Math.random()*16;s+=ORI_STAR(x+Math.cos(a)*r,y+Math.sin(a)*r,3+Math.random()*4,cols[i%4]);}
+          dg.insertAdjacentHTML("beforeend",`<g class="glit-g">${s}</g>`);sticks++;[0,.07,.14,.21].forEach(t=>tone(1500+Math.random()*900,.08,"sine",.04,t));return;}
+        const i=+sel.dataset.i,col=sel.dataset.c,rot=Math.round(Math.random()*30-15);
+        dg.insertAdjacentHTML("beforeend",`<g class="dp" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-r="${rot}" data-s=".4"><g class="stick"><path d="${ORI_CUT[i][1]}" transform="translate(-50 -50)" fill="${col}" stroke="rgba(0,0,0,.3)" stroke-width="3"/></g></g>`);
+        setT(dg.lastElementChild);sel.remove();sel=null;paper.classList.remove("glue-ready");sticks++;tone(160,.14,"sine",.16,0,80);sfx.pop();bubble(e.clientX,e.clientY-30,"착!");
+        if(sticks===1)speakAs("frog","착! 잘 붙었어요! 붙인 걸 끌면 옮길 수 있고, 톡 누르면 커져요!","😄");else speakAs("frog",["착! 예뻐요!","와 잘 붙었다!","착 달라붙었어요!","더 예뻐졌어요!"][sticks%4],"😍");});
+      svg.addEventListener("pointermove",e=>{if(!drag)return;const [x,y]=toSvg(e);drag.moved=Math.max(drag.moved,Math.hypot(x-drag.sx,y-drag.sy));drag.g.dataset.x=(drag.ox+x-drag.sx).toFixed(1);drag.g.dataset.y=(drag.oy+y-drag.sy).toFixed(1);setT(drag.g);});
+      const endDrag=()=>{if(!drag)return;const g=drag.g;if(drag.moved<4){const S=[.3,.4,.55,.7];g.dataset.s=S[(S.indexOf(+g.dataset.s)+1)%S.length];g.dataset.r=(+g.dataset.r+15)%360;setT(g);tone(700,.08,"triangle",.08,0,1100);}drag=null;};
+      svg.addEventListener("pointerup",endDrag);svg.addEventListener("pointercancel",endDrag);
+      // scissors
+      bar.querySelector(".cut").onclick=()=>{decoOn=true;openCut();};
+      function openCut(){const ov=overlay("");const box=ov.querySelector(".cut-box");
+        function pickScreen(){const col=ORI_COL[ci][0];box.innerHTML=`<div class="cut-t">✂️ 무엇을 오릴까요?</div><div class="cut-colors">${ORI_COL.map((c,i)=>`<button class="cc ${i===ci?"on":""}" data-i="${i}" style="background:${c[0]}"></button>`).join("")}</div><div class="cut-shapes">${ORI_CUT.map((s,i)=>`<button class="cs" data-i="${i}"><svg viewBox="0 0 100 100"><path d="${s[1]}" fill="${col}" stroke="#666" stroke-width="3"/></svg><b>${s[0]}</b></button>`).join("")}</div><button class="pick cut-x">닫기</button>`;
+          box.querySelectorAll(".cc").forEach(b=>b.onclick=()=>{ci=+b.dataset.i;sfx.ding();speakAs("frog",`${ORI_COL[ci][1]} 색종이!`,"😄");pickScreen();});
+          box.querySelectorAll(".cs").forEach(b=>b.onclick=()=>{sfx.ding();cutStage(+b.dataset.i);});box.querySelector(".cut-x").onclick=()=>ov.remove();}
+        function cutStage(si2){const [nm,d]=ORI_CUT[si2];const col=ORI_COL[ci][0];
+          box.innerHTML=`<div class="cut-t">✂️ ${nm} 오리기! 점선을 따라 쓱쓱!</div><svg class="cut-svg" viewBox="-10 -10 120 120"><rect class="cut-paper" x="-6" y="-6" width="112" height="112" rx="3" fill="${col}" stroke="rgba(0,0,0,.15)"/><path class="cut-shape" d="${d}" fill="${col}" stroke="rgba(0,0,0,.4)" stroke-width="1.5" opacity="0"/><path class="cut-guide" d="${d}" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="1.4" stroke-dasharray="3 3"/><polyline class="cut-trail" fill="none" stroke="#ff2d6a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points=""/><g class="cut-dots"></g><text class="cut-sc" font-size="15" text-anchor="middle" dominant-baseline="middle">✂️</text></svg><div class="ori-say">빨간 점을 따라 손가락으로 쓱 그어요!</div>`;
+          const cs=box.querySelector(".cut-svg"),sh=box.querySelector(".cut-shape"),trail=box.querySelector(".cut-trail"),dots=box.querySelector(".cut-dots"),sc=box.querySelector(".cut-sc");
+          const L=sh.getTotalLength(),N=28;const P=[...Array(N+1)].map((_,i)=>{const p=sh.getPointAtLength(L*i/N);return [p.x,p.y];});
+          dots.innerHTML=P.slice(1).map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff" stroke="#ff2d6a" stroke-width="1" class="${i===0?"next":""}"/>`).join("");const C=[...dots.children];
+          let k=0,down=false,done=false;
+          const place=()=>{const [x,y]=P[k],[nx,ny]=P[Math.min(N,k+1)];sc.setAttribute("transform",`translate(${x} ${y}) rotate(${Math.atan2(ny-y,nx-x)*57.3})`);trail.setAttribute("points",P.slice(0,k+1).map(p=>p.join(",")).join(" "));};place();
+          window.__cutPts=()=>{const r=cs.getBoundingClientRect();return P.map(([x,y])=>[r.left+(x+10)/120*r.width,r.top+(y+10)/120*r.height]);};
+          const feed=e=>{if(done)return;const r=cs.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*120-10,y=(e.clientY-r.top)/r.height*120-10;let adv=false;
+            for(let look=1;look<=3&&k<N;look++){const q=P[k+look];if(q&&Math.hypot(q[0]-x,q[1]-y)<14){for(let j=0;j<look;j++){k++;C[k-1].setAttribute("fill","#ff2d6a");}adv=true;look=0;}}
+            if(adv){C.forEach(c=>c.classList.remove("next"));if(C[k])C[k].classList.add("next");oriSnip();place();if(k>=N)complete();}};
+          cs.addEventListener("pointerdown",e=>{e.preventDefault();down=true;cs.setPointerCapture(e.pointerId);feed(e);});cs.addEventListener("pointermove",e=>{if(down)feed(e);});
+          cs.addEventListener("pointerup",()=>down=false);cs.addEventListener("pointercancel",()=>down=false);
+          speakAs("frog",`${nm}를 오려요! 점선을 따라 손가락으로 쓱쓱! 싹둑싹둑!`,"✂️");
+          function complete(){done=true;cuts++;dots.remove();trail.remove();sc.remove();box.querySelector(".cut-guide").remove();box.querySelector(".cut-paper").classList.add("fall");sh.setAttribute("opacity","1");sh.classList.add("pop");sfx.yay();
+            box.querySelector(".ori-say").textContent=`싹둑싹둑! ${nm} 완성!`;speakAs("frog",`싹둑싹둑! ${nm}를 오렸어요! 이제 풀칠해서 붙여 볼까요?`,"🎉");
+            timers.push(setTimeout(()=>{if(!ov.isConnected)return;ov.remove();selectP(addTray(si2,col));},window.__fast?150:1400));}}
+        pickScreen();speakAs("frog","무슨 색종이로 무엇을 오릴까요? 하트, 별, 리본, 꽃, 다이아, 달, 왕관, 동그라미!","😄");}
+      bar.querySelector(".done").onclick=()=>{finished=true;bar.remove();paper.classList.remove("glue-ready");svg.classList.remove("ori-done");svg.classList.add("ori-dance");confetti();sfx.yay();
+        const clone=svg.cloneNode(true);const html=clone.innerHTML;oriGalSave({n:M.n,e:M.e,id:M.id,svg:html});
+        if(M.id==="dress"||M.id==="shoe"){try{const d=oriDia();d[M.id]=html;localStorage.setItem("soiOriDiana",JSON.stringify(d));}catch(e){}}
+        const msg=sticks?`우와! ${M.n} 너무너무 예뻐요! 가위로 ${cuts}개 오리고, 풀로 ${sticks}번 붙였어요! 전시회에 걸어 둘게요!`:`${M.n} 완성! 전시회에 걸어 둘게요!`;
+        sayEl.textContent=msg;speakAs(M.id==="hachu"?"hachu":"frog",msg,"🤩");
+        const fin=el(`<div class="ori-fin">${M.id==="dress"||M.id==="shoe"?`<button class="pick f-dia">💎 다이아나핑에게 입히기</button>`:""}<button class="pick f-gal">🖼 전시회</button><button class="pick f-again">📄 다른 거 접기</button></div>`);st.appendChild(fin);
+        fin.querySelector(".f-again").onclick=()=>frOrigami();fin.querySelector(".f-gal").onclick=()=>showGallery();const fd=fin.querySelector(".f-dia");if(fd)fd.onclick=()=>showDiana();
+        if(M.jump){svg.onclick=()=>{svg.classList.remove("ori-jump");void svg.getBoundingClientRect();svg.classList.add("ori-jump");tone(400,.15,"sine",.12,0,1100);bubble(innerWidth/2,innerHeight/2-120,["폴짝!","개굴!","하늘까지!"][Math.floor(Math.random()*3)]);};}};
+    }
+    paper.onclick=()=>{audio();doFold();};drawStep();}
 }
+
 // ---------------- 3. lily pad jump (count to twenty in English) ----------------
 function frLily(){
   mode="frog";clearGame();show(null);field.className="frog";hud("🪷 연잎 점프");
@@ -5378,7 +5549,7 @@ document.addEventListener("pointerdown",e=>{const t=document.createElement("div"
 document.getElementById("music").onclick=e=>{e.stopPropagation();musicOn=!musicOn;try{localStorage.setItem("music",musicOn?"on":"off")}catch(_){}
   setMusicBtn();musicOn?startMusic():stopMusic();};
 document.addEventListener("pointerdown",()=>startMusic(),{once:false,passive:true});
-const START={frog:()=>startFrog(),rps:()=>frRPS(),origami:()=>frOrigami(),lily:()=>frLily(),animals:()=>frAnimals(),soiroad:()=>startSoiRoad(),road:()=>startSoiRoad(),quiz:()=>startSoiQuiz(),tomi:()=>startTomi(),library:()=>startLibrary(),stories:()=>startLibrary(),duck:()=>startDuck(),quake:()=>startQuake(),santa:()=>startSanta(),elsa:()=>startElsa(),race:()=>startRace(),parade:()=>startParade(),swim:()=>startSwim(),num:()=>startNum(),croc:()=>startCroc(),dentist:()=>startDentist(),princess:()=>startPrincess(),bug:()=>startBug(),feed:()=>startFeed(),cake:()=>startCake(),stars:()=>startStars(),world:()=>goWorld()};
+const START={craft:()=>frOrigami(),frog:()=>startFrog(),rps:()=>frRPS(),origami:()=>frOrigami(),lily:()=>frLily(),animals:()=>frAnimals(),soiroad:()=>startSoiRoad(),road:()=>startSoiRoad(),quiz:()=>startSoiQuiz(),tomi:()=>startTomi(),library:()=>startLibrary(),stories:()=>startLibrary(),duck:()=>startDuck(),quake:()=>startQuake(),santa:()=>startSanta(),elsa:()=>startElsa(),race:()=>startRace(),parade:()=>startParade(),swim:()=>startSwim(),num:()=>startNum(),croc:()=>startCroc(),dentist:()=>startDentist(),princess:()=>startPrincess(),bug:()=>startBug(),feed:()=>startFeed(),cake:()=>startCake(),stars:()=>startStars(),world:()=>goWorld()};
 STORIES.forEach(st=>{START[st.id]=()=>startStory(st.id);});
 document.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{audio();who=b.dataset.who;sfx.ding();const h=(location.hash||"").slice(1);if(START[h])START[h]();else{show("#menu");say(`안녕 ${NAME[who]}! 무슨 놀이 할까?`);}});
 $("#wc").addEventListener("pointerdown",e=>{audio();worldTap(e);});
@@ -5405,6 +5576,7 @@ $("#goDuck").onclick=()=>{audio();startDuck();};
 $("#goGrandpa").onclick=()=>{audio();startStory("grandpa");};
 $("#goLibrary").onclick=()=>{audio();startLibrary();};
 $("#goTomi").onclick=()=>{audio();startTomi();};
+$("#goCraft").onclick=()=>{audio();frOrigami();};
 $("#goFrog").onclick=()=>{audio();startFrog();};
 $("#goSoiRoad").onclick=()=>{audio();startSoiRoad();};
 $("#goSoiQuiz").onclick=()=>{audio();startSoiQuiz();};
