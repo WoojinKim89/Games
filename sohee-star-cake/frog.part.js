@@ -152,14 +152,15 @@ function oriSnip(){tone(2200,.03,"square",.05);tone(1400,.04,"square",.05,.04);}
 function frOrigami(){
   mode="frog";clearGame();show(null);field.className="frog";hud("✂️ 종이접기 공작소");
   const gal=oriGal();
-  const w=el(`<div class="fr-w fr-ori"><div class="ori-pick"><div class="ori-t">무엇을 접을까요?</div><div class="ori-grid3">${ORI_ALL.map((m,i)=>`<button class="fr-pad ori-m" data-i="${i}"><span>${m.e}</span>${m.n}</button>`).join("")}</div>
+  const w=el(`<div class="fr-w fr-ori"><div class="ori-pick"><div class="ori-t">무엇을 접을까요?</div><div class="ori-sec">📐 진짜 종이접기 <small>손가락으로 끌어서 접어요</small></div><div class="ori-grid3">${RO.map((m,i)=>`<button class="fr-pad ori-r" data-i="${i}"><span>${m.e}</span>${m.n}<i>${m.steps.length-1}단계</i></button>`).join("")}</div><div class="ori-sec">🎀 캐릭터 종이접기</div><div class="ori-grid3">${ORI_ALL.map((m,i)=>`<button class="fr-pad ori-m" data-i="${i}"><span>${m.e}</span>${m.n}</button>`).join("")}</div>
     <div class="ori-fin">${gal.length?`<button class="pick ori-galb">🖼 내 작품 전시회 (${gal.length})</button>`:""}<button class="pick ori-diab">💎 다이아나핑 옷 입히기</button></div></div></div>`);field.appendChild(w);frBack(w);
-  speakAs("frog","종이접기 공작소에 온 걸 환영해요! 하츄핑, 다이아나핑, 이클립스핑, 시크릿 쥬쥬, 토끼, 다이아나핑 드레스랑 구두도 접을 수 있어요! 다 접으면 가위로 오리고 풀로 붙여서 꾸며요!","😄");
+  speakAs("frog","종이접기 공작소에 온 걸 환영해요! 진짜 종이접기도 있어요! 강아지, 고양이, 튤립, 종이비행기, 집! 손가락으로 끌어서 접어요! 그리고 하츄핑, 다이아나핑, 이클립스핑, 시크릿 쥬쥬, 토끼, 다이아나핑 드레스랑 구두도 접을 수 있어요! 다 접으면 가위로 오리고 풀로 붙여서 꾸며요!","😄");
   w.querySelectorAll(".ori-m").forEach(b=>b.onclick=()=>{audio();sfx.ding();fold(ORI_ALL[+b.dataset.i]);});
+  w.querySelectorAll(".ori-r").forEach(b=>b.onclick=()=>{audio();sfx.ding();fold(RO[+b.dataset.i]);});
   const gb0=w.querySelector(".ori-galb");if(gb0)gb0.onclick=()=>showGallery();
   w.querySelector(".ori-diab").onclick=()=>showDiana();
   function overlay(inner){const ov=el(`<div class="cut-ov"><div class="cut-box">${inner}</div></div>`);w.appendChild(ov);return ov;}
-  function showGallery(){const g=oriGal();const ov=overlay(`<div class="cut-t">🖼 소이의 작품 전시회</div><div class="gal-grid">${g.map((it,i)=>`<button data-i="${i}"><svg viewBox="0 0 200 200">${it.svg}</svg>${it.e} ${it.n}</button>`).join("")}</div><button class="pick cut-x">닫기</button>`);
+  function showGallery(){const g=oriGal();const ov=overlay(`<div class="cut-t">🖼 소이의 작품 전시회</div><div class="gal-grid">${g.map((it,i)=>`<button data-i="${i}"><svg viewBox="${it.vb||"0 0 200 200"}">${it.svg}</svg>${it.e} ${it.n}</button>`).join("")}</div><button class="pick cut-x">닫기</button>`);
     speakAs("frog",`우와! 소이가 만든 작품이 ${g.length}개나 있어요! 모두 멋져요!`,"🤩");
     ov.querySelectorAll(".gal-grid button").forEach(b=>b.onclick=()=>{const it=g[+b.dataset.i];b.classList.remove("wig");void b.offsetWidth;b.classList.add("wig");sfx.pop();speakAs("frog",`소이가 만든 ${it.n}! 정말 예뻐요!`,"😍");});
     ov.querySelector(".cut-x").onclick=()=>ov.remove();}
@@ -194,7 +195,7 @@ function frOrigami(){
       const NS="http://www.w3.org/2000/svg";const dg=document.createElementNS(NS,"g");dg.setAttribute("class","g-deco");svg.appendChild(dg);
       const bar=el(`<div class="deco-bar"><button class="deco-t cut">✂️<b>오리기</b></button><div class="deco-tray"><button class="tray-p glit">✨<b>반짝이</b></button></div><button class="deco-t done">🎉<b>다 했어요</b></button></div>`);paper.after(bar);
       const tray=bar.querySelector(".deco-tray");
-      const toSvg=e=>{const r=svg.getBoundingClientRect();return [(e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*200];};
+      const toSvg=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y];};const U=(svg.viewBox.baseVal&&svg.viewBox.baseVal.width||200)/200;
       function selectP(b){decoOn=true;tray.querySelectorAll(".tray-p").forEach(z=>z.classList.remove("sel","gluing"));sel=b;b.classList.add("sel");paper.classList.add("glue-ready");
         if(b.classList.contains("glit")){speakAs("frog","반짝이 풀! 반짝이고 싶은 곳을 톡톡 눌러요!","✨");return;}
         b.classList.add("gluing");[0,.18,.36].forEach(t=>tone(520+Math.random()*80,.12,"sine",.05,t,300));
@@ -205,14 +206,14 @@ function frOrigami(){
       svg.addEventListener("pointerdown",e=>{if(finished)return;const t=e.target.closest&&e.target.closest(".dp");const [x,y]=toSvg(e);
         if(t){e.preventDefault();drag={g:t,sx:x,sy:y,ox:+t.dataset.x,oy:+t.dataset.y,moved:0};svg.setPointerCapture(e.pointerId);return;}
         if(!sel){bubble(e.clientX,e.clientY-30,"✂️ 먼저 오려요!");speakAs("frog","먼저 가위로 종이를 오려요! 아래 가위를 눌러 봐요!","✂️");return;}
-        if(sel.classList.contains("glit")){const cols=["#ffe066","#fff","#ff9ad0","#9ee8ff"];let s="";for(let i=0;i<7;i++){const a=Math.random()*6.28,r=4+Math.random()*16;s+=ORI_STAR(x+Math.cos(a)*r,y+Math.sin(a)*r,3+Math.random()*4,cols[i%4]);}
+        if(sel.classList.contains("glit")){const cols=["#ffe066","#fff","#ff9ad0","#9ee8ff"];let s="";for(let i=0;i<7;i++){const a=Math.random()*6.28,r=4+Math.random()*16;s+=ORI_STAR(x+Math.cos(a)*r*U,y+Math.sin(a)*r*U,(3+Math.random()*4)*U,cols[i%4]);}
           dg.insertAdjacentHTML("beforeend",`<g class="glit-g">${s}</g>`);sticks++;[0,.07,.14,.21].forEach(t=>tone(1500+Math.random()*900,.08,"sine",.04,t));return;}
         const i=+sel.dataset.i,col=sel.dataset.c,rot=Math.round(Math.random()*30-15);
-        dg.insertAdjacentHTML("beforeend",`<g class="dp" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-r="${rot}" data-s=".4"><g class="stick"><path d="${ORI_CUT[i][1]}" transform="translate(-50 -50)" fill="${col}" stroke="rgba(0,0,0,.3)" stroke-width="3"/></g></g>`);
+        dg.insertAdjacentHTML("beforeend",`<g class="dp" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-r="${rot}" data-s="${(.4*U).toFixed(3)}"><g class="stick"><path d="${ORI_CUT[i][1]}" transform="translate(-50 -50)" fill="${col}" stroke="rgba(0,0,0,.3)" stroke-width="3"/></g></g>`);
         setT(dg.lastElementChild);sel.remove();sel=null;paper.classList.remove("glue-ready");sticks++;tone(160,.14,"sine",.16,0,80);sfx.pop();bubble(e.clientX,e.clientY-30,"착!");
         if(sticks===1)speakAs("frog","착! 잘 붙었어요! 붙인 걸 끌면 옮길 수 있고, 톡 누르면 커져요!","😄");else speakAs("frog",["착! 예뻐요!","와 잘 붙었다!","착 달라붙었어요!","더 예뻐졌어요!"][sticks%4],"😍");});
       svg.addEventListener("pointermove",e=>{if(!drag)return;const [x,y]=toSvg(e);drag.moved=Math.max(drag.moved,Math.hypot(x-drag.sx,y-drag.sy));drag.g.dataset.x=(drag.ox+x-drag.sx).toFixed(1);drag.g.dataset.y=(drag.oy+y-drag.sy).toFixed(1);setT(drag.g);});
-      const endDrag=()=>{if(!drag)return;const g=drag.g;if(drag.moved<4){const S=[.3,.4,.55,.7];g.dataset.s=S[(S.indexOf(+g.dataset.s)+1)%S.length];g.dataset.r=(+g.dataset.r+15)%360;setT(g);tone(700,.08,"triangle",.08,0,1100);}drag=null;};
+      const endDrag=()=>{if(!drag)return;const g=drag.g;if(drag.moved<4){const S=[.3,.4,.55,.7].map(v=>+(v*U).toFixed(3));let ix=S.findIndex(v=>Math.abs(v-g.dataset.s)<.001);g.dataset.s=S[(ix+1)%S.length];g.dataset.r=(+g.dataset.r+15)%360;setT(g);tone(700,.08,"triangle",.08,0,1100);}drag=null;};
       svg.addEventListener("pointerup",endDrag);svg.addEventListener("pointercancel",endDrag);
       // scissors
       bar.querySelector(".cut").onclick=()=>{decoOn=true;openCut();};
@@ -239,7 +240,7 @@ function frOrigami(){
             timers.push(setTimeout(()=>{if(!ov.isConnected)return;ov.remove();selectP(addTray(si2,col));},window.__fast?150:1400));}}
         pickScreen();speakAs("frog","무슨 색종이로 무엇을 오릴까요? 하트, 별, 리본, 꽃, 다이아, 달, 왕관, 동그라미!","😄");}
       bar.querySelector(".done").onclick=()=>{finished=true;bar.remove();paper.classList.remove("glue-ready");svg.classList.remove("ori-done");svg.classList.add("ori-dance");confetti();sfx.yay();
-        const clone=svg.cloneNode(true);const html=clone.innerHTML;oriGalSave({n:M.n,e:M.e,id:M.id,svg:html});
+        const clone=svg.cloneNode(true);const html=clone.innerHTML;oriGalSave({n:M.n,e:M.e,id:M.id,svg:html,vb:svg.getAttribute("viewBox")});
         if(M.id==="dress"||M.id==="shoe"){try{const d=oriDia();d[M.id]=html;localStorage.setItem("soiOriDiana",JSON.stringify(d));}catch(e){}}
         const msg=sticks?`우와! ${M.n} 너무너무 예뻐요! 가위로 ${cuts}개 오리고, 풀로 ${sticks}번 붙였어요! 전시회에 걸어 둘게요!`:`${M.n} 완성! 전시회에 걸어 둘게요!`;
         sayEl.textContent=msg;speakAs(M.id==="hachu"?"hachu":"frog",msg,"🤩");
@@ -247,7 +248,58 @@ function frOrigami(){
         fin.querySelector(".f-again").onclick=()=>frOrigami();fin.querySelector(".f-gal").onclick=()=>showGallery();const fd=fin.querySelector(".f-dia");if(fd)fd.onclick=()=>showDiana();
         if(M.jump){svg.onclick=()=>{svg.classList.remove("ori-jump");void svg.getBoundingClientRect();svg.classList.add("ori-jump");tone(400,.15,"sine",.12,0,1100);bubble(innerWidth/2,innerHeight/2-120,["폴짝!","개굴!","하늘까지!"][Math.floor(Math.random()*3)]);};}};
     }
-    paper.onclick=()=>{audio();doFold();};drawStep();}
+    // ---------- real origami runner ----------
+    function roRun(){hand.remove();gb.remove();gf.remove();paper.classList.add("ro-desk");
+      const NS="http://www.w3.org/2000/svg";svg.insertAdjacentHTML("afterbegin",RO_DEFS);
+      const mk=c=>{const g=document.createElementNS(NS,"g");g.setAttribute("class",c);return g;};const gU=mk("ro-under"),gP=mk("ro-paper"),gD=mk("ro-diag");
+      svg.insertBefore(gU,face);svg.insertBefore(gP,face);svg.appendChild(gD);
+      const stepEl=st.querySelector(".ori-step");const lab=el(`<div class="ro-lab"></div>`);paper.appendChild(lab);
+      let F=roStart(M),si=0,busy=false,vb=[0,0,200,200],cur=0,sp=null,drag=null,idle=null,done=false;const fast=()=>window.__fast;
+      const fit=fs=>{const b=roBox(fs);const W=Math.max(b[2]-b[0],b[3]-b[1])*1.32+14;return [(b[0]+b[2])/2-W/2,(b[1]+b[3])/2-W/2,W,W];};
+      const setVB=v=>{vb=v;svg.setAttribute("viewBox",v.map(n=>n.toFixed(2)).join(" "));};
+      const animVB=(to,dur=380)=>{const from=vb.slice(),t0=performance.now();return new Promise(res=>{(function an(n){if(!svg.isConnected)return res();const k=fast()?1:Math.min(1,(n-t0)/dur);const e=(1-Math.cos(Math.PI*k))/2;setVB(from.map((v,i)=>v+(to[i]-v)*e));if(k<1)requestAnimationFrame(an);else res();})(t0);});};
+      function paperSnd(d=.3,f=2600,v=.16){const a=audio();if(!a)return;const n=a.createBufferSource();n.buffer=noise();const bp=a.createBiquadFilter(),g=a.createGain();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=.8;const t=a.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(bp);bp.connect(g);g.connect(a.destination);n.start(t,Math.random()*.5);n.stop(t+d+.05);}
+      const toU=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y];};
+      const NAME=op=>op.flip?"🔄 뒤집기":op.cr?"↔️ 접었다 펴기":op.v==="m"?"⛰️ 산 접기 (뒤로)":"〰️ 골짜기 접기"+(op.top?" (한 장만)":"");
+      const P2=p=>p[0].toFixed(2)+" "+p[1].toFixed(2);
+      function diag(op){const W=vb[2],sw=W/105;let s="";
+        if(op.f){const [a,b,m]=op.f;const t=roRefl(m,a,b);const B=roBox(F),pad=W*.05;const d=[b[0]-a[0],b[1]-a[1]],Ln=Math.hypot(d[0],d[1]),u=[d[0]/Ln,d[1]/Ln];
+          const box=[[B[0]-pad,B[1]-pad],[B[2]+pad,B[1]-pad],[B[2]+pad,B[3]+pad],[B[0]-pad,B[3]+pad]];const seg=roSegPoly([[a[0]-u[0]*W*3,a[1]-u[1]*W*3],[b[0]+u[0]*W*3,b[1]+u[1]*W*3]],box)||[a,b];const mt=op.v==="m";
+          s+=`<line x1="${seg[0][0]}" y1="${seg[0][1]}" x2="${seg[1][0]}" y2="${seg[1][1]}" stroke="${mt?"#3a6ad8":"#e0307a"}" stroke-width="${sw}" stroke-dasharray="${mt?`${sw*5} ${sw*2} ${sw*.8} ${sw*2}`:`${sw*4} ${sw*3}`}" stroke-linecap="round"/>`;
+          const mx=(m[0]+t[0])/2,my=(m[1]+t[1])/2,dx=t[0]-m[0],dy=t[1]-m[1],c=[mx-dy*.32,my+dx*.32],ang=Math.atan2(t[1]-c[1],t[0]-c[0]),hs=sw*4.5;
+          s+=`<path d="M${P2(m)} Q${P2(c)} ${P2(t)}" fill="none" stroke="#ff8a00" stroke-width="${sw*1.3}" ${mt?`stroke-dasharray="${sw*2} ${sw*2}"`:""} stroke-linecap="round"/><polygon points="${P2(t)} ${P2([t[0]-hs*Math.cos(ang-.5),t[1]-hs*Math.sin(ang-.5)])} ${P2([t[0]-hs*Math.cos(ang+.5),t[1]-hs*Math.sin(ang+.5)])}" fill="#ff8a00"/>`;
+          s+=`<circle class="ro-hdl" cx="${m[0]}" cy="${m[1]}" r="${W/18}" fill="rgba(255,226,80,.55)" stroke="#ffb000" stroke-width="${sw}"/><text class="ro-hand" x="${m[0]}" y="${m[1]+W*.08}" font-size="${W/9}" text-anchor="middle">👆</text>`;}
+        else if(op.flip){const B=roBox(F);s+=`<text class="ro-hand" x="${(B[0]+B[2])/2}" y="${(B[1]+B[3])/2}" font-size="${W/5}" text-anchor="middle" dominant-baseline="middle">🔄</text>`;}
+        gD.innerHTML=s;}
+      function show(){clearTimeout(idle);const op=M.steps[si];if(op.draw)return drawArt(op);busy=true;
+        stepEl.innerHTML=`${M.e} ${M.n} <b>${si+1} / ${M.steps.length}</b>`;lab.textContent=NAME(op);sayEl.textContent=op.say;speakAs("frog",op.say,"😄");
+        const after=roStep(F,op);animVB(fit([...F,...after])).then(()=>{busy=false;diag(op);});
+        idle=setTimeout(()=>{if(svg.isConnected&&si<M.steps.length&&!M.steps[si].draw)speakAs("frog",M.steps[si].flip?"종이를 톡 눌러서 뒤집어요!":"반짝이는 동그라미를 손가락으로 잡고 화살표 쪽으로 쓱 끌어요!","👆");},9000);timers.push(idle);}
+      const frame=e=>{gP.innerHTML=roFrame(F,M.steps[si],e,M.C,M.W,sp);};
+      const animTo=(target,dur)=>{const from=cur,t0=performance.now();return new Promise(res=>{(function an(n){if(!svg.isConnected)return res();const k=fast()?1:Math.min(1,(n-t0)/Math.max(60,dur));const e=(1-Math.cos(Math.PI*k))/2;cur=from+(target-from)*e;frame(cur);if(k<1)requestAnimationFrame(an);else res();})(t0);});};
+      svg.addEventListener("pointerdown",e=>{if(busy||done||si>=M.steps.length)return;const op=M.steps[si];if(op.draw)return;e.preventDefault();clearTimeout(idle);audio();svg.setPointerCapture(e.pointerId);sp=op.f?roSplit(F,op):null;drag={x:e.clientX,y:e.clientY,moved:0};paperSnd(.12,3200,.08);});
+      svg.addEventListener("pointermove",e=>{if(!drag)return;drag.moved=Math.max(drag.moved,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));if(drag.moved<8)return;gD.innerHTML="";const op=M.steps[si];let p;
+        if(op.f){const [a,b,m]=op.f;const t=roRefl(m,a,b),q=toU(e),dx=t[0]-m[0],dy=t[1]-m[1];p=((q[0]-m[0])*dx+(q[1]-m[1])*dy)/(dx*dx+dy*dy);}else p=Math.abs(e.clientX-drag.x)/(svg.clientWidth*.55);
+        const np=Math.max(0,Math.min(1,p));if(Math.abs(np-cur)>.08)paperSnd(.1,2400+np*1200,.06);cur=np;frame(cur);});
+      const up=()=>{if(!drag)return;const mv=drag.moved;drag=null;if(mv<8||cur>.4)finishOp();else{busy=true;animTo(0,250).then(()=>{busy=false;diag(M.steps[si]);});}};
+      svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+      async function finishOp(){busy=true;const op=M.steps[si];gD.innerHTML="";paperSnd(.4,2200,.2);await animTo(1,620*(1-cur)+120);
+        if(op.cr){await new Promise(r=>timers.push(setTimeout(r,fast()?5:200)));paperSnd(.3,3000,.12);await animTo(0,480);}
+        F=roStep(F,op);cur=0;sp=null;gP.innerHTML=roDraw(F,M.C,M.W);
+        if(op.f)await press(op);sfx.pop();si++;show();}
+      function press(op){const [a,b]=op.f;const B=roBox(F),W=vb[2];const d=[b[0]-a[0],b[1]-a[1]],Ln=Math.hypot(d[0],d[1]),u=[d[0]/Ln,d[1]/Ln];
+        const seg=roSegPoly([[a[0]-u[0]*W*3,a[1]-u[1]*W*3],[b[0]+u[0]*W*3,b[1]+u[1]*W*3]],[[B[0],B[1]],[B[2],B[1]],[B[2],B[3]],[B[0],B[3]]])||[a,b];
+        gD.innerHTML=`<text x="0" y="0" font-size="${W/8}" text-anchor="middle" dominant-baseline="middle">👉</text>`;const tx=gD.firstChild;const t0=performance.now(),dur=fast()?1:520;
+        [0,.13,.26,.39].forEach(t=>tone(90,.06,"sine",.12,t));paperSnd(.5,900,.1);
+        return new Promise(res=>{(function an(n){if(!svg.isConnected)return res();const k=Math.min(1,(n-t0)/dur);const p=[seg[0][0]+(seg[1][0]-seg[0][0])*k,seg[0][1]+(seg[1][1]-seg[0][1])*k];tx.setAttribute("x",p[0]);tx.setAttribute("y",p[1]);if(k<1)requestAnimationFrame(an);else{gD.innerHTML="";res();}})(t0);});}
+      function drawArt(op){done=true;lab.textContent="🖍️ 그리기";stepEl.innerHTML=`${M.e} ${M.n} <b>그리기</b>`;sayEl.textContent=op.say;speakAs("frog",op.say,"🖍️");
+        gU.innerHTML=M.under||"";const extra=M.under?[{p:[[100,236]]}]:[];animVB(fit([...F,...extra]));
+        face.innerHTML=M.art||"";face.classList.add("ro-drawin");[0,.15,.3,.45,.6].forEach(t=>tone(300+Math.random()*200,.08,"triangle",.03,t));paperSnd(.6,4000,.05);
+        timers.push(setTimeout(()=>{if(!svg.isConnected)return;lab.remove();stepEl.textContent=`${M.e} ${M.n} 완성!`;svg.classList.add("ori-done");confetti();sfx.yay();sayEl.textContent=M.done;
+          if(M.fly){svg.classList.add("ro-fly");tone(500,1.2,"sine",.06,0,1400);}
+          speakAs("frog",M.done,"🎉").then(()=>{if(st.isConnected&&!decoOn)speakAs("frog","가위를 누르면 종이를 오려서 꾸밀 수 있어요!","✂️");});deco();},fast()?30:1100));}
+      setVB(fit(F));gP.innerHTML=roDraw(F,M.C,M.W);show();}
+    if(M.real)roRun();else{paper.onclick=()=>{audio();doFold();};drawStep();}}
 }
 
 // ---------------- 3. lily pad jump (count to twenty in English) ----------------
