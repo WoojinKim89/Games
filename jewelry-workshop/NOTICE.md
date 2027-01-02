@@ -1,0 +1,3 @@
+- three.js r170 (MIT, https://threejs.org)
+- MediaPipe Tasks Vision 0.10.21 과 hand/face landmarker 모델 (Apache-2.0, Google)
+- 캐릭터, 3D 그림, 음악, 이야기: 이 게임을 위해 새로 만듦

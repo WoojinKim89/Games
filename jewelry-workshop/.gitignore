@@ -1,0 +1,2 @@
+vendor/*.wasm
+vendor/*.task
